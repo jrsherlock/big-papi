@@ -1,0 +1,3596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Big Papi — Red Sox Magic Number</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta name="theme-color" content="#0C2340">
+<meta property="og:title" content="Big Papi — Red Sox Magic Number">
+<meta property="og:description" content="Live magic-number tracker for the Boston Red Sox. For fans who don't want to wait until September.">
+<meta property="og:image" content="redsox-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- PostHog analytics -->
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loaded".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_SxjtWKsCWcUBqsUmv3bCosTwha1DZLE12Id80J9MiKP', {
+    api_host: 'https://us.i.posthog.com',
+    person_profiles: 'identified_only',
+    disable_session_recording: true,
+    capture_pageview: true,
+    capture_pageleave: true,
+  });
+</script>
+<style>
+  :root {
+    --sox-navy: #0C2340;
+    --sox-navy-deep: #07182e;
+    --sox-red-glow: #EE5460;
+    --sox-red: #BD3039;
+    --monster-dark: #14331f;
+    --monster: #2f6e44;
+    --monster-bright: #5aa873;
+    --cream: #FAF6E9;
+    --gold: #C9A961;
+    --bg-0: #04101f;
+    --bg-1: #081a30;
+    --bg-2: #0c2340;
+    --ink: #e8ecff;
+    --ink-dim: #9aa3c7;
+    --ink-faint: #5a648c;
+    --win: #4ade80;
+    --loss: #ef4444;
+    --card: rgba(255,255,255,0.04);
+    --card-border: rgba(255,255,255,0.08);
+  }
+  *,*::before,*::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(238, 84, 96,0.18), transparent 50%),
+      radial-gradient(ellipse at 90% 5%, rgba(189, 48, 57,0.12), transparent 45%),
+      radial-gradient(ellipse at 50% 100%, rgba(47, 110, 68,0.10), transparent 60%),
+      linear-gradient(180deg, var(--bg-0), var(--bg-1) 60%, var(--bg-0));
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.4) 100%, transparent),
+      radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.3) 100%, transparent),
+      radial-gradient(1px 1px at 40% 60%, rgba(255,255,255,0.25) 100%, transparent),
+      radial-gradient(1.5px 1.5px at 85% 15%, rgba(255,255,255,0.5) 100%, transparent),
+      radial-gradient(1px 1px at 10% 90%, rgba(255,255,255,0.3) 100%, transparent);
+    background-size: 800px 800px;
+    opacity: 0.6;
+    z-index: 0;
+  }
+
+  /* Ivy decorations */
+  .ivy {
+    position: fixed; pointer-events: none; z-index: 1;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle at 20% 20%, var(--monster-bright), transparent 8%),
+                radial-gradient(circle at 40% 35%, var(--monster), transparent 10%),
+                radial-gradient(circle at 25% 55%, var(--monster-bright), transparent 7%),
+                radial-gradient(circle at 55% 50%, var(--monster-dark), transparent 9%),
+                radial-gradient(circle at 70% 25%, var(--monster), transparent 8%),
+                radial-gradient(circle at 60% 70%, var(--monster-bright), transparent 7%),
+                radial-gradient(circle at 35% 80%, var(--monster-dark), transparent 9%),
+                radial-gradient(circle at 80% 75%, var(--monster), transparent 8%);
+    filter: blur(0.5px);
+    opacity: 0.55;
+    mix-blend-mode: screen;
+  }
+  .ivy.tl { top: -90px; left: -90px; }
+  .ivy.br { bottom: -90px; right: -90px; transform: scaleX(-1); }
+
+  /* Top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: linear-gradient(180deg, rgba(4, 16, 31,0.85), rgba(4, 16, 31,0.55));
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 14px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+    font-weight: 800; letter-spacing: 0.02em;
+  }
+  .c-logo {
+    width: 44px; height: 44px;
+    display: block;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 14px rgba(189, 48, 57,0.45));
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .brand:hover .c-logo { transform: rotate(-12deg) scale(1.08); }
+  .brand-text { font-size: 18px; }
+  .brand-text small { display: block; color: var(--ink-dim); font-weight: 500; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; }
+
+  .status {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 13px; color: var(--ink-dim);
+  }
+  .live-dot {
+    display: inline-block;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--win);
+    box-shadow: 0 0 0 0 rgba(74,222,128,0.7);
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(74,222,128,0.7); }
+    70% { box-shadow: 0 0 0 12px rgba(74,222,128,0); }
+    100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); }
+  }
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 11px; border-radius: 999px;
+    background: rgba(74,222,128,0.08);
+    border: 1px solid rgba(74,222,128,0.25);
+    color: var(--win);
+    font-weight: 600; font-size: 12px; letter-spacing: 0.06em;
+  }
+  .refresh-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--ink);
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .refresh-btn:hover { background: rgba(255,255,255,0.12); transform: rotate(180deg); }
+  .refresh-btn.spinning { animation: spin 1s linear infinite; }
+  .lab-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(201,169,97,0.08);
+    border: 1px solid rgba(201,169,97,0.32);
+    color: var(--gold);
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .lab-link:hover {
+    background: rgba(201,169,97,0.18);
+    border-color: rgba(201,169,97,0.6);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(201,169,97,0.18);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Layout */
+  main {
+    position: relative; z-index: 2;
+    max-width: 1280px; margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 40px 20px 30px;
+    position: relative;
+  }
+  .hero-watermark {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: min(620px, 78vw); height: min(620px, 78vw);
+    transform: translate(-50%, -42%);
+    opacity: 0.07;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(0.4px);
+  }
+  .hero > *:not(.hero-watermark) { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-block;
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px; letter-spacing: 0.4em;
+    margin-bottom: 16px;
+    padding: 6px 18px;
+    border: 1px solid rgba(201,169,97,0.4);
+    border-radius: 999px;
+    background: rgba(201,169,97,0.06);
+  }
+  .hero-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    letter-spacing: 0.18em;
+    color: var(--ink);
+    margin: 0;
+    text-shadow: 0 2px 30px rgba(238, 84, 96,0.4);
+  }
+  .hero-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(180px, 32vw, 380px);
+    line-height: 0.85;
+    margin: 12px 0 8px;
+    background: linear-gradient(180deg, #ffffff 0%, #b6c8ff 50%, #5a78d4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 8px 60px rgba(238, 84, 96,0.5));
+    position: relative;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .hero-number.celebrate { animation: punch 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes punch {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.1); filter: drop-shadow(0 8px 80px rgba(255,200,100,0.7)); }
+    100% { transform: scale(1); }
+  }
+  .hero-sublabel {
+    font-size: clamp(14px, 1.6vw, 18px);
+    color: var(--ink-dim);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .hero-sublabel strong { color: var(--ink); }
+
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 36px auto 0;
+    max-width: 720px;
+  }
+  .meta-card {
+    padding: 16px 12px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+  }
+  .meta-label {
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .meta-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px; font-weight: 700;
+    color: var(--ink);
+  }
+  .meta-value.win-streak { color: var(--win); }
+  .meta-value.loss-streak { color: var(--loss); }
+
+  /* Section heads */
+  .section { margin-top: 56px; }
+  .section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 0.16em;
+    color: var(--ink);
+    margin: 0 0 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section h2::before {
+    content: ''; width: 4px; height: 22px;
+    background: linear-gradient(180deg, var(--sox-red), var(--gold));
+    border-radius: 2px;
+  }
+  .section h2 .count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--ink-faint); letter-spacing: 0.04em;
+    margin-left: auto; font-weight: 500;
+  }
+
+  /* Next game card */
+  .next-game-card {
+    background:
+      linear-gradient(135deg, rgba(12, 35, 64,0.5), rgba(189, 48, 57,0.18)),
+      var(--card);
+    border: 1px solid rgba(238, 84, 96,0.3);
+    border-radius: 20px;
+    padding: 28px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    box-shadow: 0 12px 40px rgba(12, 35, 64,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .next-game-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(238, 84, 96,0.25), transparent 60%);
+    pointer-events: none;
+  }
+  .next-game-info { position: relative; z-index: 1; }
+  .next-game-label {
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); font-weight: 700; margin-bottom: 8px;
+  }
+  .next-game-matchup {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    letter-spacing: 0.04em;
+    line-height: 1.0;
+  }
+  .next-game-matchup .vs { color: var(--ink-faint); margin: 0 12px; font-size: 0.7em; }
+  .next-game-when {
+    color: var(--ink-dim); font-size: 14px; margin-top: 8px;
+    font-weight: 500;
+  }
+  .next-game-countdown {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    text-align: right;
+    position: relative; z-index: 1;
+  }
+  .next-game-countdown small {
+    display: block;
+    font-size: 11px; color: var(--ink-faint);
+    letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 600; margin-bottom: 4px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Live game card */
+  .next-game-card.live-now {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 22px 24px;
+    background:
+      linear-gradient(135deg, rgba(189, 48, 57,0.22), rgba(12, 35, 64,0.5)),
+      var(--card);
+    border-color: rgba(255,200,100,0.45);
+    animation: liveglow 2.4s ease-in-out infinite alternate;
+  }
+  .live-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 22px;
+    align-items: center;
+  }
+  .live-score {
+    display: flex; align-items: baseline;
+    gap: 8px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(22px, 3vw, 36px);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .live-score .lbl { font-size: 0.55em; color: var(--ink-dim); letter-spacing: 0.16em; text-transform: uppercase; }
+  .live-score .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; font-size: 1em;
+    color: var(--ink);
+    min-width: 1.6ch; text-align: center;
+  }
+  .live-score .num.lead { color: var(--gold); }
+  .live-score .dash { color: var(--ink-faint); margin: 0 4px; }
+  .bases {
+    position: relative;
+    width: 64px; height: 64px;
+    flex-shrink: 0;
+  }
+  .base {
+    position: absolute;
+    width: 16px; height: 16px;
+    transform: rotate(45deg);
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 2px;
+    transition: all 0.25s;
+  }
+  .base.on {
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 14px rgba(201,169,97,0.7);
+  }
+  .base.first { right: 4px; top: 50%; margin-top: -8px; }
+  .base.second { left: 50%; top: 4px; margin-left: -8px; }
+  .base.third { left: 4px; top: 50%; margin-top: -8px; }
+  .live-count {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .live-count .bs {
+    font-size: 22px; font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  .live-count .out {
+    display: block;
+    font-size: 10px; letter-spacing: 0.16em;
+    color: var(--ink-faint);
+    text-transform: uppercase; font-weight: 700;
+    margin-top: 3px;
+  }
+  .live-wp {
+    text-align: center;
+    min-width: 80px;
+  }
+  .live-wp small {
+    display: block;
+    font-size: 9px; letter-spacing: 0.18em;
+    color: var(--ink-faint);
+    font-weight: 700; text-transform: uppercase;
+  }
+  .live-wp strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    color: var(--sox-red-glow);
+    text-shadow: 0 0 14px rgba(238, 84, 96,0.5);
+  }
+  .live-wp.cold strong { color: var(--loss); text-shadow: 0 0 14px rgba(239,68,68,0.4); }
+  .live-wp.warm strong { color: var(--gold); text-shadow: 0 0 14px rgba(201,169,97,0.5); }
+  .live-wp.hot strong { color: var(--win); text-shadow: 0 0 14px rgba(74,222,128,0.5); }
+  .live-action {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 22px;
+    font-size: 13px;
+    color: var(--ink-dim);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 14px;
+  }
+  .live-action div small {
+    display: block;
+    font-size: 9px; letter-spacing: 0.18em;
+    color: var(--ink-faint); font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .live-action strong { color: var(--ink); font-weight: 700; }
+  .live-last {
+    grid-column: 1 / -1;
+    background: rgba(255,255,255,0.04);
+    border-left: 2px solid var(--gold);
+    padding: 8px 12px;
+    font-style: italic;
+    color: var(--ink);
+    font-size: 13px;
+    border-radius: 0 6px 6px 0;
+    line-height: 1.4;
+  }
+  @media (max-width: 720px) {
+    .live-row { grid-template-columns: 1fr; gap: 14px; justify-items: center; text-align: center; }
+    .live-action { grid-template-columns: 1fr; }
+    .live-stats-row { grid-template-columns: 1fr; }
+  }
+
+  /* Last pitch */
+  .live-pitch {
+    grid-column: 1 / -1;
+    display: flex; align-items: center; flex-wrap: wrap;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(238, 84, 96,0.06);
+    border-left: 2px solid var(--sox-red-glow);
+    border-radius: 0 6px 6px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-dim);
+  }
+  .live-pitch small {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+  }
+  .live-pitch .velo { color: var(--gold); font-weight: 700; }
+  .live-pitch .ptype { color: var(--ink); font-weight: 600; }
+  .live-pitch .pres { color: var(--ink); }
+  .live-pitch .sep { color: var(--ink-faint); }
+
+  /* Inning-by-inning linescore strip */
+  .live-linescore {
+    width: 100%;
+    overflow-x: auto;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 12px;
+  }
+  .live-linescore table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  .live-linescore th, .live-linescore td {
+    padding: 4px 6px;
+    text-align: center;
+    min-width: 22px;
+  }
+  .live-linescore th {
+    color: var(--ink-faint); font-weight: 700;
+    font-size: 10px; letter-spacing: 0.04em;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .live-linescore th.cur { color: var(--sox-red-glow); }
+  .live-linescore td { color: var(--ink); }
+  .live-linescore td.team {
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700; letter-spacing: 0.1em;
+    color: var(--ink-dim);
+    padding-left: 0;
+    min-width: 56px;
+  }
+  .live-linescore td.empty { color: var(--ink-faint); }
+  .live-linescore td.cur { color: var(--sox-red-glow); font-weight: 700; }
+  .live-linescore td.tot {
+    color: var(--ink); font-weight: 700;
+    border-left: 1px solid rgba(255,255,255,0.1);
+  }
+  .live-linescore td.tot.r { color: var(--gold); }
+
+  /* Pitcher / batter stat blocks */
+  .live-stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .stat-cell {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 9px 12px;
+  }
+  .stat-cell small {
+    display: block;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .stat-cell .name {
+    font-size: 13px; font-weight: 700; color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .stat-cell .line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--ink-dim);
+    letter-spacing: 0.02em;
+  }
+  .stat-cell .line .sep { color: var(--ink-faint); margin: 0 4px; }
+  .stat-cell .line .hot { color: var(--gold); font-weight: 700; }
+
+  /* Live in-game clips strip */
+  .live-clips {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 12px;
+  }
+  .live-clips-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+  }
+  .live-clips-header .count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.04em;
+    color: var(--ink-dim);
+  }
+  .live-clips-header .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    color: var(--sox-red);
+  }
+  .live-clips-header .badge::before {
+    content: ''; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--sox-red);
+    box-shadow: 0 0 8px rgba(189, 48, 57,0.7);
+    animation: pulse 1.6s infinite;
+  }
+  .live-clips-strip {
+    display: flex; gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.18) transparent;
+    padding-bottom: 6px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  .live-clips-strip::-webkit-scrollbar { height: 6px; }
+  .live-clips-strip::-webkit-scrollbar-track { background: transparent; }
+  .live-clips-strip::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.12);
+    border-radius: 3px;
+  }
+  .live-clip {
+    flex: 0 0 200px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    cursor: pointer;
+    overflow: hidden;
+    text-align: left;
+    padding: 0;
+    color: var(--ink);
+    font: inherit;
+    transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+  }
+  .live-clip:hover {
+    border-color: rgba(238, 84, 96,0.55);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+  }
+  .live-clip-thumb {
+    width: 100%; aspect-ratio: 16/9;
+    background-size: cover; background-position: center;
+    background-color: rgba(255,255,255,0.04);
+    position: relative;
+  }
+  .live-clip-thumb::after {
+    content: '▶'; position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    color: white; font-size: 22px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+    opacity: 0.85;
+  }
+  .live-clip-title {
+    padding: 8px 10px;
+    font-size: 11px; line-height: 1.35;
+    font-weight: 600;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .live-clips-empty {
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-style: italic;
+    padding: 4px 0 8px;
+  }
+
+  /* Game meta: weather + attendance */
+  .live-meta {
+    display: flex; flex-wrap: wrap;
+    gap: 8px 18px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-dim);
+  }
+  .live-meta .item { display: inline-flex; align-items: center; gap: 6px; }
+  .live-meta small {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+  }
+  .live-meta .item.wind-out { color: var(--win); }
+  .live-meta .item.wind-in { color: var(--sox-red-glow); }
+  .live-meta .icon { opacity: 0.85; }
+
+  /* Coming up: on-deck → in-the-hole */
+  .live-ondeck {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px;
+    color: var(--ink-dim);
+    padding: 6px 0 0;
+  }
+  .live-ondeck small {
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+  }
+  .live-ondeck strong { color: var(--ink); font-weight: 600; }
+  .live-ondeck .arrow { color: var(--ink-faint); }
+
+  /* WP sparkline (live card) */
+  .live-wp-spark {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 10px;
+  }
+  .live-wp-spark .spark-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 4px;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+  }
+  .live-wp-spark .spark-meta {
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em; color: var(--ink-dim);
+  }
+  .live-wp-spark .spark-svg {
+    width: 100%; height: 56px; display: block;
+  }
+
+  /* Statcast hit-data pill */
+  .live-statcast {
+    display: flex; align-items: center; flex-wrap: wrap;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(201,169,97,0.06);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-dim);
+  }
+  .live-statcast small {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+  }
+  .live-statcast .velo { color: var(--ink); font-weight: 700; }
+  .live-statcast .velo.hot { color: var(--gold); }
+  .live-statcast .dist.hot { color: var(--win); font-weight: 700; }
+  .live-statcast .ptype { color: var(--ink); }
+  .live-statcast .sep { color: var(--ink-faint); }
+  .live-statcast.hr {
+    background: rgba(74,222,128,0.08);
+    border-left-color: var(--win);
+  }
+  .live-statcast.hr small { color: var(--win); }
+
+  /* Strike zone plot + last-pitch row layout */
+  .live-zone-row {
+    display: grid;
+    grid-template-columns: 144px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .live-zone-row .zone-meta {
+    display: flex; flex-direction: column;
+    gap: 8px; min-width: 0;
+  }
+  @media (max-width: 720px) {
+    .live-zone-row { grid-template-columns: 1fr; }
+  }
+  .live-zone {
+    display: flex; flex-direction: column; gap: 4px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 9px 10px;
+  }
+  .live-zone small {
+    font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+    text-align: center;
+  }
+  .live-zone .zone-svg {
+    width: 100%;
+    height: 140px;
+    display: block;
+  }
+  .live-zone .zone-legend {
+    display: flex; gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--ink-faint);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .live-zone .zone-legend .dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    margin-right: 3px;
+    vertical-align: 0;
+  }
+  .live-zone .zone-legend .dot.ball { background: var(--sox-red-glow); }
+  .live-zone .zone-legend .dot.strike { background: var(--loss); }
+  .live-zone .zone-legend .dot.inplay { background: var(--gold); }
+
+  /* AL East live radar */
+  .nlc-radar {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 10px;
+  }
+  .nlc-game {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+  .nlc-game.live {
+    border-color: rgba(255,200,100,0.4);
+    background: linear-gradient(135deg, rgba(189, 48, 57,0.10), var(--card));
+    animation: liveglow 2.4s ease-in-out infinite alternate;
+  }
+  .nlc-game.final { opacity: 0.78; }
+  .nlc-state {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .nlc-game.live .nlc-state { color: var(--sox-red); }
+  .nlc-game.live .nlc-state::before { content: '● '; }
+  .nlc-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 2px 0;
+    color: var(--ink);
+  }
+  .nlc-row .abbr {
+    letter-spacing: 0.08em;
+    font-size: 12px;
+    color: var(--ink-dim); font-weight: 700;
+  }
+  .nlc-row .num { font-weight: 700; min-width: 1.4ch; text-align: right; }
+  .nlc-row.lead .num { color: var(--gold); }
+  .nlc-row.lead .abbr { color: var(--ink); }
+  .nlc-row .prob {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; font-weight: 600;
+    color: var(--ink-dim);
+    text-align: right;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    max-width: 70%;
+  }
+  .nlc-row.sched-row { padding: 1px 0; }
+
+  /* Win probability chart in highlights modal */
+  .wp-chart {
+    margin: 0 0 18px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 12px 14px 8px;
+  }
+  .wp-chart-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+  }
+  .wp-chart-header .swing {
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+  .wp-svg {
+    width: 100%; height: 80px; display: block;
+  }
+
+  /* Standings */
+  .standings-table {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+  }
+  .standings-row {
+    display: grid;
+    grid-template-columns: 32px 1fr 60px 60px 70px 80px 1fr;
+    gap: 16px;
+    padding: 14px 22px;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.2s;
+  }
+  .standings-row:last-child { border-bottom: none; }
+  .standings-row.header {
+    background: rgba(255,255,255,0.03);
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+  }
+  .standings-row.sox {
+    background: linear-gradient(90deg, rgba(189, 48, 57,0.12), rgba(12, 35, 64,0.18));
+    border-left: 3px solid var(--sox-red);
+    padding-left: 19px;
+  }
+  .standings-row .rank {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink-faint); font-weight: 700;
+  }
+  .standings-row .team-name {
+    font-weight: 600; font-size: 15px;
+  }
+  .standings-row.sox .team-name { color: var(--cream); }
+  .standings-row .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600; font-size: 15px;
+  }
+  .standings-row .gb { color: var(--ink-dim); }
+  .standings-row.sox .gb { color: var(--gold); font-weight: 700; }
+  .pace-bar {
+    height: 6px; border-radius: 3px;
+    background: rgba(255,255,255,0.06); overflow: hidden;
+    position: relative;
+  }
+  .pace-bar-fill {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, var(--sox-red-glow), var(--monster-bright));
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .standings-row.sox .pace-bar-fill {
+    background: linear-gradient(90deg, var(--sox-red), var(--gold));
+  }
+
+  /* Games */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .game-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    backdrop-filter: blur(8px);
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .game-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,255,255,0.18);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+  }
+  .game-card.win {
+    border-color: rgba(74,222,128,0.3);
+    background: linear-gradient(135deg, rgba(74,222,128,0.08), var(--card));
+  }
+  .game-card.loss {
+    border-color: rgba(239,68,68,0.25);
+    background: linear-gradient(135deg, rgba(239,68,68,0.06), var(--card));
+  }
+  .game-result {
+    position: absolute; top: 14px; right: 14px;
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; letter-spacing: 0;
+    line-height: 1;
+    padding-top: 3px;
+  }
+  .game-result.W { background: var(--sox-navy); color: var(--cream); border: 2px solid var(--cream); box-shadow: 0 0 16px rgba(238, 84, 96,0.6); }
+  .game-result.L { background: rgba(255,255,255,0.06); color: var(--ink-faint); border: 1px solid rgba(255,255,255,0.1); }
+  .game-date {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .game-opp {
+    font-size: 18px; font-weight: 700; margin-bottom: 6px;
+  }
+  .game-opp .at { color: var(--ink-faint); font-weight: 500; margin-right: 6px; }
+  .opp-record {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink-dim);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    vertical-align: middle;
+    transform: translateY(-1px);
+  }
+  .opp-record-lg {
+    margin-left: 10px;
+    padding: 4px 10px;
+    font-size: 14px;
+    border-radius: 8px;
+    color: var(--ink);
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.14);
+  }
+  .game-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px; font-weight: 700;
+    color: var(--ink);
+  }
+  .game-score .opp-score { color: var(--ink-dim); }
+  .game-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; color: var(--ink-dim);
+    font-weight: 600;
+  }
+  .game-status {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold); font-weight: 700;
+  }
+  .game-card.live {
+    border-color: rgba(255, 200, 100, 0.5);
+    animation: liveglow 2s ease-in-out infinite alternate;
+  }
+  @keyframes liveglow {
+    from { box-shadow: 0 0 0 rgba(255,200,100,0); }
+    to { box-shadow: 0 0 24px rgba(255,200,100,0.3); }
+  }
+
+  /* Decisions / probables / highlights button */
+  .game-decisions {
+    margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-dim);
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+  .dec-w { color: var(--win); font-weight: 700; }
+  .dec-l { color: var(--loss); font-weight: 700; }
+  .dec-s { color: var(--gold); font-weight: 700; }
+  .probables {
+    margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-dim);
+    font-weight: 600;
+  }
+  .probables .vs-mini { color: var(--ink-faint); margin: 0 4px; }
+  .probables .pp { display: inline-flex; align-items: center; gap: 5px; }
+
+  /* Player headshots */
+  .headshot {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+    border: 2px solid rgba(238, 84, 96,0.45);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    object-fit: cover;
+    object-position: top center;
+  }
+  .headshot.sox { border-color: rgba(238, 84, 96,0.55); }
+  .headshot.opp { border-color: rgba(189, 48, 57,0.55); }
+  .headshot-mini {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.04);
+    vertical-align: middle;
+    flex-shrink: 0;
+    object-fit: cover; object-position: top center;
+  }
+  .stat-cell.with-headshot {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .stat-cell.with-headshot .stat-cell-body { flex: 1; min-width: 0; }
+  .game-decisions .dec-w,
+  .game-decisions .dec-l,
+  .game-decisions .dec-s {
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+
+  /* Broadcasts (TV networks) */
+  .broadcasts {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--ink-dim);
+    font-weight: 600;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .broadcasts .icon { opacity: 0.7; }
+  .broadcasts .name { color: var(--ink); }
+  .highlights-btn {
+    margin-top: 12px;
+    width: 100%;
+    background: rgba(238, 84, 96,0.1);
+    border: 1px solid rgba(238, 84, 96,0.25);
+    color: var(--ink);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    padding: 7px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .highlights-btn:hover {
+    background: rgba(238, 84, 96,0.2);
+    border-color: rgba(238, 84, 96,0.5);
+    transform: translateY(-1px);
+  }
+  .highlights-btn:disabled { opacity: 0.5; cursor: progress; }
+
+  /* Highlights modal */
+  .hl-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(2, 10, 18, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: none;
+    align-items: flex-start; justify-content: center;
+    padding: 40px 20px;
+    overflow-y: auto;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .hl-overlay.show { display: flex; opacity: 1; }
+  .hl-modal {
+    background: linear-gradient(180deg, var(--bg-1), var(--bg-0));
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    width: min(960px, 100%);
+    padding: 24px 28px 28px;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.6);
+    position: relative;
+  }
+  .hl-close {
+    position: absolute; top: 14px; right: 14px;
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--ink);
+    border-radius: 50%;
+    font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+  }
+  .hl-close:hover { background: rgba(255,255,255,0.14); }
+  .hl-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 0.14em;
+    margin: 0 36px 4px 0;
+  }
+  .hl-sub {
+    font-size: 12px; color: var(--ink-dim);
+    margin-bottom: 18px; letter-spacing: 0.04em;
+  }
+  .hl-player {
+    background: black;
+    border-radius: 12px; overflow: hidden;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink-faint); font-size: 13px;
+  }
+  .hl-player video { width: 100%; height: 100%; display: block; }
+  .hl-now-title {
+    font-size: 14px; font-weight: 700; margin: 0 0 4px;
+  }
+  .hl-now-blurb {
+    font-size: 13px; color: var(--ink-dim); margin: 0 0 18px;
+    line-height: 1.5;
+  }
+  .hl-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .hl-item {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    color: var(--ink);
+    font: inherit;
+    transition: all 0.2s;
+  }
+  .hl-item:hover { border-color: rgba(238, 84, 96,0.5); transform: translateY(-2px); }
+  .hl-item.active { border-color: var(--sox-red); box-shadow: 0 0 0 2px rgba(189, 48, 57,0.3); }
+  .hl-thumb {
+    width: 100%; aspect-ratio: 16 / 9;
+    background-size: cover; background-position: center;
+    background-color: rgba(255,255,255,0.04);
+    position: relative;
+  }
+  .hl-thumb::after {
+    content: '▶'; position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: white; font-size: 26px;
+    text-shadow: 0 2px 14px rgba(0,0,0,0.7);
+    opacity: 0.8;
+  }
+  .hl-item-title {
+    padding: 8px 10px;
+    font-size: 12px; line-height: 1.35;
+    font-weight: 600;
+  }
+  .hl-empty {
+    text-align: center;
+    color: var(--ink-dim);
+    padding: 30px 20px;
+    font-size: 14px;
+  }
+  .hl-loading {
+    text-align: center;
+    color: var(--ink-dim);
+    padding: 30px 20px;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* Last 10 strip */
+  .last10-strip {
+    display: flex; gap: 6px; margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .last10-pill {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px; font-weight: 700;
+    line-height: 1;
+    padding-top: 2px;
+  }
+  .last10-pill.W { background: var(--sox-navy); color: var(--cream); border: 1.5px solid var(--cream); }
+  .last10-pill.L { background: rgba(255,255,255,0.05); color: var(--ink-faint); border: 1px solid rgba(255,255,255,0.1); }
+
+  /* Fly the flag */
+  .fly-w {
+    margin-top: 64px;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 18px;
+  }
+  .w-flag {
+    background: var(--cream);
+    border: none;
+    width: 180px; height: 120px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 8% 50%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 30px rgba(255,255,255,0.15);
+  }
+  .w-flag:hover { transform: scale(1.05) rotate(-2deg); }
+  .w-flag span {
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--sox-red);
+    font-size: 88px;
+    line-height: 1;
+    margin-left: 12px;
+    text-shadow: 0 2px 0 rgba(12, 35, 64,0.2);
+  }
+  .w-flag.flying { animation: flutter 0.8s ease-in-out 2; }
+  @keyframes flutter {
+    0%, 100% { transform: scale(1.1) rotate(-3deg) translateY(-6px); }
+    50% { transform: scale(1.1) rotate(3deg) translateY(6px); }
+  }
+  .fly-w-caption { color: var(--ink-dim); font-size: 14px; font-weight: 500; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 32px; left: 50%;
+    transform: translateX(-50%) translateY(120px);
+    background: linear-gradient(135deg, var(--sox-navy), var(--sox-red));
+    color: var(--cream);
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-weight: 700; font-size: 14px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+    z-index: 100;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Footer */
+  footer {
+    position: relative; z-index: 2;
+    max-width: 1280px; margin: 0 auto;
+    padding: 24px 24px 40px;
+    text-align: center;
+    color: var(--ink-faint);
+    font-size: 12px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    margin-top: 32px;
+  }
+  footer a { color: var(--ink-dim); }
+
+  /* Loading skeleton */
+  .skeleton {
+    background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+    border-radius: 8px;
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+
+  #confetti-canvas {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 99;
+  }
+
+  /* ===== Live card v2 — ESPN-style scoreboard ===== */
+  .live-scoreboard {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 4px 0 6px;
+  }
+  .lsb-team {
+    display: flex; flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    text-align: center;
+    min-width: 0;
+  }
+  .lsb-logo {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 2px;
+    filter: drop-shadow(0 4px 14px rgba(0,0,0,0.4));
+  }
+  .lsb-logo img {
+    max-width: 100%; max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .lsb-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 6vw, 48px);
+    line-height: 0.95;
+    color: var(--ink);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  .lsb-team.lead .lsb-score {
+    color: var(--gold);
+    text-shadow: 0 0 24px rgba(201,169,97,0.4);
+  }
+  .lsb-abbr {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: var(--ink-dim);
+    margin-top: 1px;
+  }
+  .lsb-record {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-faint);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .lsb-mid {
+    display: flex; flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 96px;
+    padding-top: 4px;
+  }
+  .lsb-state {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: var(--sox-red-glow);
+    text-align: center;
+    line-height: 1.1;
+  }
+  .lsb-state .arr { margin-right: 2px; }
+  .lsb-mid .bases { width: 44px; height: 44px; }
+  .lsb-mid .lsb-wp {
+    margin-top: 2px;
+    text-align: center;
+  }
+  .lsb-mid .lsb-wp .lbl {
+    display: block;
+    font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+    margin-bottom: 1px;
+  }
+  .lsb-mid .lsb-wp strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--sox-red-glow);
+  }
+  .lsb-mid .lsb-wp.cold strong { color: var(--loss); }
+  .lsb-mid .lsb-wp.warm strong { color: var(--gold); }
+  .lsb-mid .lsb-wp.hot strong { color: var(--win); }
+
+  /* Count dots row (BALLS / STRIKES / OUTS) */
+  .live-counts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 8px 4px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .count-block {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px;
+  }
+  .count-block label {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+  }
+  .count-block .dots { display: flex; gap: 5px; }
+  .count-block .dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.18);
+  }
+  .count-block.balls .dot.on {
+    background: var(--win);
+    border-color: var(--win);
+    box-shadow: 0 0 6px rgba(74,222,128,0.7);
+  }
+  .count-block.strikes .dot.on {
+    background: var(--sox-red);
+    border-color: var(--sox-red);
+    box-shadow: 0 0 6px rgba(189, 48, 57,0.7);
+  }
+  .count-block.outs .dot.on {
+    background: var(--sox-red);
+    border-color: var(--sox-red);
+    box-shadow: 0 0 6px rgba(189, 48, 57,0.7);
+  }
+
+  /* Pitcher | vs | Batter matchup panel */
+  .live-matchup {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 8px 0 2px;
+  }
+  .lm-side {
+    display: flex; flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+    min-width: 0;
+  }
+  .lm-label {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+  }
+  .lm-label img {
+    width: 14px; height: 14px;
+    object-fit: contain;
+  }
+  .lm-photo {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    object-fit: cover; object-position: top center;
+    background: rgba(255,255,255,0.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .lm-side.sox .lm-photo { border-color: rgba(238, 84, 96,0.55); }
+  .lm-side.opp .lm-photo { border-color: rgba(189, 48, 57,0.55); }
+  .lm-name {
+    font-size: 13px; font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    overflow: hidden; text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .lm-name .role {
+    color: var(--sox-red-glow);
+    font-weight: 600; letter-spacing: 0.04em;
+    margin-left: 4px;
+    font-size: 10px;
+  }
+  .lm-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--ink-dim);
+    line-height: 1.4;
+  }
+  .lm-line .hot { color: var(--gold); font-weight: 700; }
+  .lm-line .sep { color: var(--ink-faint); margin: 0 4px; }
+  .lm-vs {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    align-self: center;
+    padding-top: 28px;
+  }
+
+  .live-matchup-extra {
+    display: flex; justify-content: center; gap: 20px;
+    font-size: 11px; letter-spacing: 0.02em;
+    color: var(--ink-dim);
+    padding: 2px 4px 4px;
+    flex-wrap: wrap;
+  }
+  .live-matchup-extra .lme-label {
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700;
+    margin-right: 5px;
+  }
+  .live-matchup-extra strong {
+    color: var(--ink); font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Strike zone v2 — centered, numbered pitches */
+  .live-zone-v2 {
+    display: flex; flex-direction: column;
+    align-items: center;
+    padding: 4px 0 2px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .live-zone-v2 .lzv-svg {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    display: block;
+    overflow: hidden;
+  }
+  .live-zone-v2 .lzv-legend {
+    display: flex; gap: 14px; margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-faint);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .live-zone-v2 .lzv-legend .dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: 0;
+  }
+  .live-zone-v2 .lzv-legend .dot.ball { background: var(--win); }
+  .live-zone-v2 .lzv-legend .dot.strike { background: var(--sox-red); }
+  .live-zone-v2 .lzv-legend .dot.foul { background: var(--ink-dim); }
+  .live-zone-v2 .lzv-legend .dot.inplay { background: var(--gold); }
+
+  /* Pitch sequence (horizontal cards, newest first) */
+  .pitch-sequence {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 4px 2px 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .pitch-sequence::-webkit-scrollbar { height: 4px; }
+  .pitch-sequence::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1); border-radius: 2px;
+  }
+  .pitch-card {
+    flex: 0 0 auto;
+    min-width: 86px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 7px 6px;
+    text-align: center;
+    display: flex; flex-direction: column;
+    gap: 3px;
+  }
+  .pitch-card .pc-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700;
+    color: var(--bg-0);
+    background: var(--ink-faint);
+  }
+  .pitch-card.ball .pc-num { background: var(--win); }
+  .pitch-card.strike .pc-num { background: var(--sox-red); color: white; }
+  .pitch-card.foul .pc-num { background: var(--ink-dim); color: var(--bg-0); }
+  .pitch-card.in-play .pc-num { background: var(--gold); }
+  .pitch-card .pc-call {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px; letter-spacing: 0.12em;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+  .pitch-card.ball .pc-call { color: var(--win); }
+  .pitch-card.strike .pc-call { color: var(--sox-red); }
+  .pitch-card.in-play .pc-call { color: var(--gold); }
+  .pitch-card.foul .pc-call { color: var(--ink-dim); }
+  .pitch-card .pc-type {
+    font-size: 9px;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .pitch-card .pc-velo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--ink-dim);
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  /* Subtler secondary blocks inside the live card. */
+  .live-now .live-wp-spark { padding-top: 8px; opacity: 0.9; }
+  .live-now .live-wp-spark .spark-svg { height: 36px; }
+  .live-now .live-meta {
+    font-size: 10px; padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    opacity: 0.75;
+  }
+  .live-now .live-linescore { padding-top: 8px; }
+  .live-now .live-last {
+    font-size: 13px; padding: 8px 10px;
+    background: rgba(255,200,100,0.06);
+    border-left-color: var(--gold);
+  }
+
+  @media (max-width: 720px) {
+    .topbar { padding: 12px 16px; }
+    main { padding: 20px 14px 60px; }
+    .hero { padding: 24px 8px 16px; }
+    .hero-meta { grid-template-columns: repeat(2, 1fr); }
+    .standings-row { grid-template-columns: 28px 1fr 50px 50px 60px; gap: 8px; padding: 12px 14px; font-size: 13px; }
+    .standings-row .pct, .standings-row .pace-bar { display: none; }
+    .next-game-card { padding: 20px; }
+    .next-game-countdown { text-align: left; }
+  }
+
+  /* Mobile polish for the live card — declared LAST so it wins the cascade
+     against the default `.live-stats-row { grid-template-columns: 1fr 1fr }`
+     rule that's defined further down the stylesheet than the earlier
+     `@media (max-width: 720px)` block. */
+  @media (max-width: 720px) {
+    .next-game-card.live-now { padding: 18px 14px; gap: 14px; }
+
+    /* Live row: vertical flex, centered, score wraps if it has to. */
+    .live-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .live-score {
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: clamp(20px, 6vw, 28px);
+      gap: 6px;
+    }
+    .live-score .lbl { font-size: 0.55em; }
+    .live-score .dash { margin: 0 4px; }
+
+    /* Stats row (batter / pitcher) stacks 1-col with smaller headshots. */
+    .live-stats-row { grid-template-columns: 1fr; gap: 8px; }
+    .stat-cell.with-headshot { gap: 10px; padding: 8px 10px; }
+    .stat-cell.with-headshot .headshot { width: 44px; height: 44px; border-width: 1.5px; }
+    .stat-cell .name { font-size: 13px; }
+    .stat-cell .line { font-size: 11px; }
+
+    /* Linescore: smaller cells; still horizontally scrolls if needed. */
+    .live-linescore table { font-size: 11px; }
+    .live-linescore th, .live-linescore td { padding: 3px 4px; min-width: 18px; }
+    .live-linescore td.team { min-width: 44px; padding-left: 0; font-size: 11px; }
+
+    /* Strike-zone row stacks; SVG capped so it's not the size of the screen. */
+    .live-zone-row { grid-template-columns: 1fr; gap: 10px; }
+    .live-zone .zone-svg { max-width: 160px; align-self: center; margin: 0 auto; }
+
+    /* WP sparkline */
+    .live-wp-spark .spark-svg { height: 44px; }
+    .live-wp-spark .spark-header { flex-wrap: wrap; gap: 4px; }
+    .live-wp-spark .spark-meta { font-size: 9px; }
+
+    /* Pitch + Statcast pills */
+    .live-pitch, .live-statcast { font-size: 11px; padding: 7px 10px; gap: 8px; }
+
+    .live-last { font-size: 12px; padding: 7px 10px; }
+    .live-meta { gap: 6px 14px; font-size: 10px; }
+
+    /* AL East radar: 2 columns on tablet/large phone, 1 below. */
+    .nlc-radar { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .nlc-game { padding: 9px 10px; font-size: 13px; }
+    .nlc-row .abbr { font-size: 11px; }
+
+    /* Live card v2: scoreboard / counts / matchup / zone / pitches */
+    .live-scoreboard { gap: 12px; padding: 4px 4px 10px; }
+    .lsb-logo { width: 48px; height: 48px; }
+    .lsb-score { font-size: clamp(40px, 13vw, 56px); }
+    .lsb-abbr { font-size: 14px; letter-spacing: 0.1em; }
+    .lsb-record { font-size: 10px; }
+    .lsb-mid { gap: 6px; min-width: 0; }
+    .lsb-state { font-size: 14px; letter-spacing: 0.06em; }
+    .lsb-mid .bases { width: 48px; height: 48px; }
+    .lsb-mid .lsb-wp strong { font-size: 14px; }
+
+    .live-counts { gap: 8px; padding: 9px 4px; }
+    .count-block { gap: 6px; }
+    .count-block label { font-size: 9px; letter-spacing: 0.14em; }
+    .count-block .dot { width: 8px; height: 8px; }
+
+    .live-matchup { grid-template-columns: 1fr auto 1fr; gap: 10px; padding: 12px 0 4px; }
+    .lm-photo { width: 48px; height: 48px; border-width: 1.5px; }
+    .lm-name { font-size: 12px; }
+    .lm-name .role { font-size: 10px; margin-left: 2px; }
+    .lm-line { font-size: 10px; }
+    .lm-vs { font-size: 14px; }
+    .live-matchup-extra { gap: 14px; font-size: 11px; }
+
+    .live-zone-v2 .lzv-svg { max-width: 200px; }
+
+    .pitch-card { min-width: 88px; padding: 8px 6px; }
+    .pitch-card .pc-num { width: 22px; height: 22px; font-size: 11px; }
+    .pitch-card .pc-call { font-size: 12px; }
+    .pitch-card .pc-type { font-size: 9px; }
+    .pitch-card .pc-velo { font-size: 10px; }
+  }
+
+  @media (max-width: 480px) {
+    .live-score { font-size: 22px; gap: 6px; }
+    .live-score .lbl { font-size: 0.5em; }
+    .live-score .dash { margin: 0 2px; }
+    .bases { width: 56px; height: 56px; }
+    .live-count .bs { font-size: 19px; }
+    .live-wp strong { font-size: 19px; }
+    .stat-cell.with-headshot .headshot { width: 40px; height: 40px; }
+    .nlc-radar { grid-template-columns: 1fr; }
+
+    /* Live card v2 — tighter for narrow phones */
+    .live-scoreboard { gap: 8px; }
+    .lsb-logo { width: 40px; height: 40px; }
+    .lsb-score { font-size: 44px; }
+    .lsb-state { font-size: 13px; }
+    .lsb-mid .bases { width: 42px; height: 42px; }
+    .lm-photo { width: 44px; height: 44px; }
+    .lm-vs { font-size: 12px; }
+    .pitch-card { min-width: 78px; }
+    .live-counts { grid-template-columns: 1fr; gap: 6px; padding: 8px 4px; }
+    .count-block { justify-content: flex-start; padding-left: 8px; }
+  }
+</style>
+</head>
+<body>
+  <div class="ivy tl"></div>
+  <div class="ivy br"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img class="c-logo" src="redsox-logo.svg" alt="Boston Red Sox" width="44" height="44">
+      <div class="brand-text">
+        Magic Number
+        <small>Red Sox Countdown · 2026</small>
+      </div>
+    </div>
+    <div class="status">
+      <a class="lab-link" href="wp-overlay.html" title="How the Red Sox win — Comeback DNA">📊 Comeback DNA</a>
+      <span class="live-pill"><span class="live-dot"></span> LIVE</span>
+      <span id="last-updated">Loading…</span>
+      <button class="refresh-btn" id="refresh-btn" title="Refresh now">↻</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-watermark" src="redsox-logo.svg" alt="" aria-hidden="true">
+      <div class="hero-eyebrow">It's never too early</div>
+      <h1 class="hero-label" id="hero-label">Magic Number</h1>
+      <div class="hero-number" id="magic-number">···</div>
+      <div class="hero-sublabel" id="magic-context">Crunching the latest from the diamond…</div>
+
+      <div class="hero-meta">
+        <div class="meta-card">
+          <div class="meta-label">Record</div>
+          <div class="meta-value" id="m-record">—</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Win %</div>
+          <div class="meta-value" id="m-pct">—</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Streak</div>
+          <div class="meta-value" id="m-streak">—</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Last 10</div>
+          <div class="meta-value" id="m-last10">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="next-game-section" style="display:none;">
+      <h2 id="next-game-title">Next Up</h2>
+      <div id="next-game-content"></div>
+    </section>
+
+    <section class="section" id="nlc-radar-section" style="display:none;">
+      <h2>AL East Today <span class="count" id="nlc-count"></span></h2>
+      <div class="nlc-radar" id="nlc-radar"></div>
+    </section>
+
+    <section class="section">
+      <h2>AL East <span class="count" id="standings-count"></span></h2>
+      <div class="standings-table" id="standings-table"></div>
+    </section>
+
+    <section class="section">
+      <h2>Recent Results <span class="count" id="recent-count"></span></h2>
+      <div class="games-grid" id="recent-games"></div>
+    </section>
+
+    <section class="section">
+      <h2>Coming Up <span class="count" id="upcoming-count"></span></h2>
+      <div class="games-grid" id="upcoming-games"></div>
+    </section>
+
+    <section class="fly-w">
+      <button class="w-flag" id="w-flag" aria-label="Fly the Red Sox flag">
+        <span>B</span>
+      </button>
+      <div class="fly-w-caption">Click to fly the flag · auto-flies on every Red Sox win</div>
+    </section>
+  </main>
+
+  <footer>
+    Data: <a href="https://statsapi.mlb.com" target="_blank" rel="noopener">MLB Stats API</a> ·
+    Refreshes every 60 seconds · Hot-takes are 100% your own.<br>
+    Not affiliated with the Boston Red Sox or Major League Baseball.
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="hl-overlay" id="hl-overlay" role="dialog" aria-modal="true" aria-labelledby="hl-title">
+    <div class="hl-modal" id="hl-modal">
+      <button class="hl-close" id="hl-close" aria-label="Close highlights">×</button>
+      <h3 class="hl-title" id="hl-title">Highlights</h3>
+      <div class="hl-sub" id="hl-sub"></div>
+      <div id="hl-body"></div>
+    </div>
+  </div>
+
+<script>
+  // ---------- Constants ----------
+  const TEAM_ID = 111; // Boston Red Sox
+  const AL_EAST_DIV_ID = 201;
+  const AL_LEAGUE_ID = 103;
+  const TOTAL_GAMES = 162;
+  const SEASON = new Date().getFullYear();
+  const REFRESH_MS = 60_000;
+  const REFRESH_LIVE_MS = 15_000;
+
+  const TEAM_ABBR = {
+    111: 'RED SOX', 147: 'YANKEES', 141: 'BLUE JAYS', 139: 'RAYS', 110: 'ORIOLES'
+  };
+
+  // ---------- Live clip state (shared between live card + modal) ----------
+  let currentLiveClips = [];
+  let currentLiveGame = null;
+
+  // ---------- DOM ----------
+  const $ = (id) => document.getElementById(id);
+  const heroNumber = $('magic-number');
+  const heroContext = $('magic-context');
+  const heroLabel = $('hero-label');
+
+  // ---------- Date helpers ----------
+  function fmtDate(d) {
+    const dt = new Date(d);
+    return dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+  function fmtTime(d) {
+    const dt = new Date(d);
+    return dt.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  }
+  function isoDate(d) {
+    return new Date(d).toISOString().split('T')[0];
+  }
+
+  // ---------- API ----------
+  // Fetch both AL and NL standings — Red Sox play interleague opponents too, and
+  // we need every team's record for the upcoming-opponent badges.
+  // Standings: we explicitly ask MLB for yesterday's snapshot. That value is
+  // stable — yesterday's games are over, the math can't change. We then
+  // overlay today's actual final results in `applyTodayDeltas` so the magic
+  // number reflects wins that finished today even if MLB's standings
+  // endpoint hasn't refreshed yet (lag is real — 5-30min after game end).
+  async function fetchStandings() {
+    const yest = new Date(Date.now() - 86400000);
+    const dateStr = isoDate(yest);
+    const url = `https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=${SEASON}&standingsTypes=regularSeason&date=${dateStr}`;
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('standings ' + r.status);
+    return r.json();
+  }
+
+  // Walk today's AL East games and produce per-team W/L deltas. Finals
+  // count toward actual record; in-progress games are tracked separately as
+  // "live potential" so we can surface a projection without polluting the
+  // canonical magic number.
+  function computeTodayDeltas(nlcGames) {
+    const out = {};
+    const ensure = id => { out[id] ||= { w: 0, l: 0, lw: 0, ll: 0 }; };
+    for (const g of nlcGames || []) {
+      const code = g.status?.codedGameState || '';
+      const isFinal = ['F', 'O'].includes(code) || /Final|Game Over|Completed Early/.test(g.status?.detailedState || '');
+      const isLive = ['I', 'M', 'P'].includes(code) && !isFinal;
+      const home = g.teams?.home, away = g.teams?.away;
+      if (!home || !away || home.score == null || away.score == null) continue;
+      if (isFinal) {
+        const winner = home.score > away.score ? home.team.id : away.team.id;
+        const loser  = home.score > away.score ? away.team.id : home.team.id;
+        ensure(winner); ensure(loser);
+        out[winner].w++;
+        out[loser].l++;
+      } else if (isLive && home.score !== away.score) {
+        const leader = home.score > away.score ? home.team.id : away.team.id;
+        const trailer = home.score > away.score ? away.team.id : home.team.id;
+        ensure(leader); ensure(trailer);
+        out[leader].lw++;
+        out[trailer].ll++;
+      }
+    }
+    return out;
+  }
+
+  // Apply today's deltas onto a baseline standings response. `includeLive`
+  // also folds in the projected outcomes of in-progress games — useful for
+  // showing "if today holds" math, but never used for the canonical number.
+  function applyTodayDeltas(standings, deltas, includeLive = false) {
+    if (!standings?.records) return standings;
+    const records = standings.records.map(div => ({
+      ...div,
+      teamRecords: div.teamRecords.map(t => {
+        const d = deltas[t.team.id];
+        if (!d) return t;
+        const wDelta = d.w + (includeLive ? d.lw : 0);
+        const lDelta = d.l + (includeLive ? d.ll : 0);
+        if (!wDelta && !lDelta) return t;
+        const wins = t.wins + wDelta;
+        const losses = t.losses + lDelta;
+        return {
+          ...t,
+          wins,
+          losses,
+          winningPercentage: (wins / Math.max(1, wins + losses)).toFixed(3)
+        };
+      })
+    }));
+    // Recompute games-back per division so the standings table stays
+    // internally consistent after the overlay.
+    records.forEach(div => {
+      const sorted = [...div.teamRecords].sort((a, b) =>
+        (b.wins / Math.max(1, b.wins + b.losses)) - (a.wins / Math.max(1, a.wins + a.losses))
+        || b.wins - a.wins
+        || a.losses - b.losses
+      );
+      const leader = sorted[0];
+      div.teamRecords.forEach(t => {
+        if (t.team.id === leader.team.id) {
+          t.gamesBack = '-';
+        } else {
+          const gb = ((leader.wins - t.wins) + (t.losses - leader.losses)) / 2;
+          t.gamesBack = gb % 1 === 0 ? String(gb) : gb.toFixed(1);
+        }
+      });
+    });
+    return { ...standings, records };
+  }
+  function buildTeamRecordMap(standings) {
+    const map = {};
+    (standings.records || []).forEach(div => {
+      (div.teamRecords || []).forEach(t => {
+        map[t.team.id] = { wins: t.wins, losses: t.losses };
+      });
+    });
+    return map;
+  }
+  async function fetchSchedule(startDate, endDate) {
+    const url = `https://statsapi.mlb.com/api/v1/schedule?sportId=1&teamId=${TEAM_ID}&startDate=${startDate}&endDate=${endDate}&gameType=R&hydrate=team,linescore,decisions,probablePitcher,broadcasts`;
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('schedule ' + r.status);
+    return r.json();
+  }
+
+  async function fetchLiveFeed(gamePk) {
+    const url = `https://statsapi.mlb.com/api/v1.1/game/${gamePk}/feed/live`;
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('feed ' + r.status);
+    return r.json();
+  }
+  async function fetchWinProbability(gamePk) {
+    const url = `https://statsapi.mlb.com/api/v1/game/${gamePk}/winProbability`;
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('wp ' + r.status);
+    return r.json();
+  }
+
+  // Today's slate for the four chasers + Red Sox. We query a 3-day window
+  // (yesterday→tomorrow in UTC) and filter to "today" in the user's local
+  // timezone — `isoDate(new Date())` alone returns UTC, which rolls forward
+  // past midnight UTC and would miss tonight's games for CT/MT/PT users.
+  // We also dedupe (intra-division matchups appear under both teams) and
+  // filter the Red Sox game out before rendering, since it already has its
+  // own live card.
+  async function fetchNLCentralToday() {
+    const now = new Date();
+    const ystr = new Date(now); ystr.setDate(now.getDate() - 1);
+    const tmr = new Date(now); tmr.setDate(now.getDate() + 1);
+    const teamIds = '147,141,139,110,111';
+    const url = `https://statsapi.mlb.com/api/v1/schedule?sportId=1&teamId=${teamIds}&startDate=${isoDate(ystr)}&endDate=${isoDate(tmr)}&hydrate=team,linescore,probablePitcher`;
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('nlc-today ' + r.status);
+    return r.json();
+  }
+  function localDateKey(d) {
+    const dt = new Date(d);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
+  function normalizeClipItem(it) {
+    return {
+      id: it.id,
+      title: it.headline || it.title || 'Highlight',
+      blurb: it.description || it.blurb || '',
+      duration: it.duration || '',
+      thumb: pickThumb(it.image),
+      mp4: pickMp4(it.playbacks),
+      date: it.date || ''
+    };
+  }
+  function dedupeClips(items) {
+    const seen = new Set();
+    const out = [];
+    for (const it of items) {
+      if (!it || it.id == null) continue;
+      const key = String(it.id);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(it);
+    }
+    return out;
+  }
+
+  // Final-game highlights: lazy-fetched per gamePk, cached for the session.
+  const highlightsCache = new Map();
+  async function fetchHighlights(gamePk) {
+    if (highlightsCache.has(gamePk)) return highlightsCache.get(gamePk);
+    const url = `https://statsapi.mlb.com/api/v1/game/${gamePk}/content`;
+    const p = fetch(url).then(r => {
+      if (!r.ok) throw new Error('content ' + r.status);
+      return r.json();
+    }).then(j => {
+      const items = j?.highlights?.highlights?.items || [];
+      return items.map(normalizeClipItem).filter(h => h.mp4);
+    });
+    highlightsCache.set(gamePk, p);
+    return p;
+  }
+
+  // In-game clips: NOT cached — content endpoint accumulates clips as the
+  // game unfolds. We pull both `live.items` (the in-game stream) and
+  // `highlights.items` (curated, populated as moments are tagged) and
+  // dedupe so the strip stays fresh on every poll.
+  async function fetchLiveClips(gamePk) {
+    const url = `https://statsapi.mlb.com/api/v1/game/${gamePk}/content`;
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('live-clips ' + r.status);
+    const j = await r.json();
+    const live = j?.highlights?.live?.items || [];
+    const curated = j?.highlights?.highlights?.items || [];
+    const merged = dedupeClips([...live, ...curated]);
+    // Newest first — clips carry an ISO `date` for when they were tagged.
+    merged.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    return merged.map(normalizeClipItem).filter(h => h.mp4);
+  }
+  function pickThumb(image) {
+    const cuts = image?.cuts || [];
+    // Prefer a mid-size cut around 320–480 wide; fall back to any.
+    const sorted = cuts.slice().sort((a, b) => Math.abs((a.width || 0) - 360) - Math.abs((b.width || 0) - 360));
+    return sorted[0]?.src || '';
+  }
+  function pickMp4(playbacks = []) {
+    // Prefer the highest reasonable mp4 (1800K ≈ 720p) so it streams clean on a laptop.
+    const mp4s = playbacks.filter(p => /mp4/i.test(p.name || '') && p.url);
+    const ranked = mp4s.sort((a, b) => bitrate(b) - bitrate(a));
+    return ranked.find(p => bitrate(p) <= 2400) ? ranked.find(p => bitrate(p) <= 2400).url : (ranked[0]?.url || '');
+  }
+  function bitrate(p) {
+    const m = (p.name || '').match(/(\d+)K/i);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+
+  // ---------- Helpers ----------
+  function shortName(team) {
+    if (!team) return 'the field';
+    if (team.teamName) return team.teamName;
+    if (team.name) {
+      const parts = team.name.split(' ');
+      return parts[parts.length - 1];
+    }
+    return 'the field';
+  }
+
+  // ---------- Magic number math ----------
+  // The binding chaser for the magic number is the non-leader team with the
+  // FEWEST losses (their losses are what cap the leader's clinch path), NOT
+  // necessarily whoever sits in 2nd place by win pct. When multiple teams are
+  // tied on losses, every one of them is binding.
+  function computeMagic(nlCentralRecords) {
+    const winPct = t => t.wins / Math.max(1, t.wins + t.losses);
+    const sorted = [...nlCentralRecords].sort((a, b) =>
+      winPct(b) - winPct(a) || b.wins - a.wins || a.losses - b.losses
+    );
+    const sox = sorted.find(t => t.team.id === TEAM_ID);
+    const leader = sorted[0];
+    const isLeader = leader.team.id === TEAM_ID;
+
+    // Find binding chaser(s) by fewest losses among non-leaders.
+    const nonLeaders = sorted.filter(t => t.team.id !== leader.team.id);
+    const minLosses = nonLeaders.length ? Math.min(...nonLeaders.map(t => t.losses)) : 0;
+    const bindingChasers = nonLeaders.filter(t => t.losses === minLosses);
+    const chaser = bindingChasers[0] || (isLeader ? sorted[1] : leader);
+
+    const magicToClinch = Math.max(0, (TOTAL_GAMES + 1) - sox.wins - chaser.losses);
+    const tragicNumber = isLeader
+      ? null
+      : Math.max(0, (TOTAL_GAMES + 1) - leader.wins - sox.losses);
+
+    return { sorted, sox, leader, chaser, bindingChasers, isLeader, magicToClinch, tragicNumber };
+  }
+
+  // Format a list of chaser team names: "Yankees", "Yankees & Rays",
+  // "Yankees, Rays & Orioles".
+  function formatChasers(teams) {
+    const names = teams.map(t => shortName(t.team));
+    if (names.length === 0) return 'the field';
+    if (names.length === 1) return names[0];
+    if (names.length === 2) return `${names[0]} &amp; ${names[1]}`;
+    return names.slice(0, -1).join(', ') + ` &amp; ${names[names.length - 1]}`;
+  }
+
+  // ---------- Render: Hero ----------
+  let lastMagic = null;
+  function renderHero(state) {
+    const { sox, isLeader, magicToClinch, leader, chaser, bindingChasers, tragicNumber } = state;
+
+    let displayNumber, contextHtml, label;
+
+    if (isLeader) {
+      displayNumber = magicToClinch;
+      label = 'Magic Number';
+      const chaserPhrase = bindingChasers && bindingChasers.length
+        ? formatChasers(bindingChasers)
+        : (chaser ? shortName(chaser.team) : 'the field');
+      const lossWord = (bindingChasers && bindingChasers.length > 1) ? 'losses' : 'losses';
+      const tieNote = (bindingChasers && bindingChasers.length > 1)
+        ? `<span style="display:block;margin-top:6px;color:var(--ink-faint);font-size:0.92em;">
+            All tied at ${bindingChasers[0].losses} losses — every one of their losses counts toward the magic number.
+          </span>`
+        : '';
+      const projNote = (state.liveProjectedDelta > 0)
+        ? `<span style="display:block;margin-top:8px;color:var(--gold);font-size:0.92em;">
+            ⚡ If today's live games hold, magic number drops to
+            <strong>${state.liveProjectedMagic}</strong>
+            (–${state.liveProjectedDelta}).
+          </span>`
+        : '';
+      contextHtml = `Any combination of <strong>Red Sox wins</strong> and <strong>${chaserPhrase} ${lossWord}</strong> totaling
+        <strong>${magicToClinch}</strong> clinches the AL East.${tieNote}${projNote}`;
+    } else {
+      // Red Sox trailing — show "games to overtake the leader" (chase number) as the headline
+      const chase = Math.max(0, leader.wins - sox.wins) + 1;
+      displayNumber = chase;
+      label = 'Chase Number';
+      contextHtml = `Red Sox trail the <strong>${shortName(leader.team)}</strong> by
+        <strong>${sox.gamesBack || (leader.wins - sox.wins) + ' GB'}</strong>.
+        Take the division lead, and the magic number begins.
+        ${tragicNumber !== null ? `Elimination number: <strong>${tragicNumber}</strong>.` : ''}`;
+    }
+
+    heroLabel.textContent = label;
+    heroContext.innerHTML = contextHtml;
+    animateNumber(heroNumber, displayNumber);
+
+    if (lastMagic !== null && displayNumber < lastMagic) {
+      heroNumber.classList.remove('celebrate');
+      void heroNumber.offsetWidth;
+      heroNumber.classList.add('celebrate');
+    }
+    lastMagic = displayNumber;
+  }
+
+  function animateNumber(el, target) {
+    const current = parseInt(el.textContent.replace(/\D/g, ''), 10);
+    if (Number.isFinite(current) && current === target) return;
+    const start = Number.isFinite(current) ? current : target + 12;
+    const dur = 700, t0 = performance.now();
+    function step(t) {
+      const p = Math.min(1, (t - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const v = Math.round(start + (target - start) * eased);
+      el.textContent = v;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(step);
+  }
+
+  // ---------- Render: meta cards ----------
+  function renderMeta(sox, recentGames) {
+    $('m-record').textContent = `${sox.wins}-${sox.losses}`;
+    $('m-pct').textContent = (sox.winningPercentage || (sox.wins / Math.max(1, sox.wins + sox.losses)).toFixed(3));
+
+    const streak = sox.streak || {};
+    const streakStr = streak.streakCode || '—';
+    const streakEl = $('m-streak');
+    streakEl.textContent = streakStr;
+    streakEl.className = 'meta-value';
+    if (streakStr.startsWith('W')) streakEl.classList.add('win-streak');
+    else if (streakStr.startsWith('L')) streakEl.classList.add('loss-streak');
+
+    // Last 10 from records
+    let last10 = '—';
+    if (sox.records && sox.records.splitRecords) {
+      const l10 = sox.records.splitRecords.find(r => r.type === 'lastTen');
+      if (l10) last10 = `${l10.wins}-${l10.losses}`;
+    } else if (recentGames && recentGames.length) {
+      const last = recentGames.slice(-10);
+      const w = last.filter(g => g.result === 'W').length;
+      last10 = `${w}-${last.length - w}`;
+    }
+    $('m-last10').textContent = last10;
+  }
+
+  // ---------- Render: standings ----------
+  function renderStandings(sorted) {
+    const tbl = $('standings-table');
+    const maxWins = Math.max(...sorted.map(t => t.wins), 1);
+    const header = `
+      <div class="standings-row header">
+        <div class="rank">#</div>
+        <div>Team</div>
+        <div class="num">W</div>
+        <div class="num">L</div>
+        <div class="num pct">PCT</div>
+        <div class="num gb">GB</div>
+        <div class="pace-bar-cell"></div>
+      </div>`;
+    const rows = sorted.map((t, i) => {
+      const isSox = t.team.id === TEAM_ID;
+      const pct = (t.wins / Math.max(1, t.wins + t.losses)).toFixed(3).replace(/^0/, '');
+      const gb = i === 0 ? '—' : (t.gamesBack || '—');
+      const pacePct = (t.wins / maxWins) * 100;
+      return `
+        <div class="standings-row ${isSox ? 'sox' : ''}">
+          <div class="rank">${i + 1}</div>
+          <div class="team-name">${t.team.name}${isSox ? ' ⚾' : ''}</div>
+          <div class="num">${t.wins}</div>
+          <div class="num">${t.losses}</div>
+          <div class="num pct">${pct}</div>
+          <div class="num gb">${gb}</div>
+          <div class="pace-bar"><div class="pace-bar-fill" style="width:${pacePct}%"></div></div>
+        </div>`;
+    }).join('');
+    tbl.innerHTML = header + rows;
+    $('standings-count').textContent = `${sorted.length} TEAMS`;
+  }
+
+  // ---------- Games ----------
+  function classifyGame(g) {
+    const isHome = g.teams.home.team.id === TEAM_ID;
+    const soxSide = isHome ? g.teams.home : g.teams.away;
+    const oppSide = isHome ? g.teams.away : g.teams.home;
+    const status = g.status.detailedState;
+    const codedState = g.status.codedGameState;
+    const isFinal = ['F', 'O'].includes(codedState) || /Final|Game Over|Completed Early/.test(status);
+    const isLive = ['I', 'M', 'P'].includes(codedState) && !isFinal;
+    let result = null;
+    if (isFinal && soxSide.score != null && oppSide.score != null) {
+      result = soxSide.score > oppSide.score ? 'W' : (soxSide.score < oppSide.score ? 'L' : 'T');
+    }
+    return {
+      raw: g, isHome, soxSide, oppSide, status, codedState, isFinal, isLive, result,
+      date: g.gameDate
+    };
+  }
+
+  function lastName(fullName) {
+    if (!fullName) return '';
+    const parts = fullName.trim().split(/\s+/);
+    return parts.length === 1 ? parts[0] : `${parts[0][0]}. ${parts.slice(1).join(' ')}`;
+  }
+
+  // MLB hosts player headshots at midfield.mlbstatic.com keyed by player ID.
+  // Sizes: 60, 90, 120, 180. Fallback hides the broken image gracefully.
+  function headshotImg(playerId, { size = 60, cls = '' } = {}) {
+    if (!playerId) return '';
+    const url = `https://midfield.mlbstatic.com/v1/people/${playerId}/spots/${size}`;
+    return `<img class="${cls}" src="${url}" alt="" loading="lazy" onerror="this.style.display='none'">`;
+  }
+
+  // Pick a single TV network for a Red Sox game. Prefer national broadcasts
+  // (ESPN, FOX, MLBN, AppleTV) — that's the "where can I watch this?" answer
+  // for fans outside Boston. Fall back to whichever side the Red Sox are on.
+  function pickTvBroadcasts(game, isHome) {
+    const all = (game.broadcasts || []).filter(b => b.type === 'TV');
+    const soxSide = isHome ? 'home' : 'away';
+    const filtered = all.filter(b => b.isNational || b.homeAway === soxSide);
+    const names = [...new Set(filtered.map(b => b.name))];
+    return names.slice(0, 2);
+  }
+
+  function renderGameCard(c, recordMap) {
+    const oppName = c.oppSide.team.teamName || c.oppSide.team.name;
+    const oppRec = recordMap && recordMap[c.oppSide.team.id];
+    // Show the opponent's current record only on scheduled (not-yet-played)
+    // games — for finals it would be stale-as-of-now and confusing.
+    const recordTag = (!c.isFinal && !c.isLive && oppRec)
+      ? ` <span class="opp-record">${oppRec.wins}-${oppRec.losses}</span>`
+      : '';
+    let scoreOrTime;
+    if (c.isFinal) {
+      const dec = c.raw.decisions || {};
+      const decBits = [];
+      if (dec.winner) decBits.push(`<span class="dec-w">${headshotImg(dec.winner.id, { cls: 'headshot-mini' })}W: ${lastName(dec.winner.fullName)}</span>`);
+      if (dec.loser) decBits.push(`<span class="dec-l">${headshotImg(dec.loser.id, { cls: 'headshot-mini' })}L: ${lastName(dec.loser.fullName)}</span>`);
+      if (dec.save) decBits.push(`<span class="dec-s">${headshotImg(dec.save.id, { cls: 'headshot-mini' })}SV: ${lastName(dec.save.fullName)}</span>`);
+      const decRow = decBits.length ? `<div class="game-decisions">${decBits.join(' · ')}</div>` : '';
+      scoreOrTime = `
+        <div class="game-score">${c.soxSide.score}–<span class="opp-score">${c.oppSide.score}</span></div>
+        ${decRow}
+        <button class="highlights-btn" data-gamepk="${c.raw.gamePk}" data-ishome="${c.isHome ? '1' : '0'}">▶ Highlights</button>`;
+    } else if (c.isLive) {
+      scoreOrTime = `
+        <div class="game-score">${c.soxSide.score ?? 0}–<span class="opp-score">${c.oppSide.score ?? 0}</span></div>
+        <span class="game-status">● ${c.status}</span>`;
+    } else {
+      const homeP = c.raw.teams.home.probablePitcher;
+      const awayP = c.raw.teams.away.probablePitcher;
+      const soxP = c.isHome ? homeP : awayP;
+      const oppP = c.isHome ? awayP : homeP;
+      const probable = (soxP || oppP) ? `
+        <div class="probables">
+          <span class="pp">${headshotImg(soxP?.id, { cls: 'headshot-mini' })}${lastName(soxP?.fullName) || 'TBD'}</span>
+          <span class="vs-mini">vs</span>
+          <span class="pp">${headshotImg(oppP?.id, { cls: 'headshot-mini' })}${lastName(oppP?.fullName) || 'TBD'}</span>
+        </div>` : '';
+      const tvNames = pickTvBroadcasts(c.raw, c.isHome);
+      const broadcastHTML = tvNames.length
+        ? `<div class="broadcasts"><span class="icon">📺</span><span class="name">${tvNames.join(' · ')}</span></div>`
+        : '';
+      scoreOrTime = `<div class="game-time">${fmtTime(c.date)}</div>${probable}${broadcastHTML}`;
+    }
+    const cls = c.isLive ? 'live' : (c.result === 'W' ? 'win' : (c.result === 'L' ? 'loss' : ''));
+    const resultBadge = c.result ? `<div class="game-result ${c.result}">${c.result}</div>` : '';
+    return `
+      <div class="game-card ${cls}">
+        ${resultBadge}
+        <div class="game-date">${fmtDate(c.date)}</div>
+        <div class="game-opp"><span class="at">${c.isHome ? 'vs' : '@'}</span>${oppName}${recordTag}</div>
+        ${scoreOrTime}
+      </div>`;
+  }
+
+  function renderGames(recentClassified, upcomingClassified, recordMap) {
+    const r = $('recent-games');
+    const u = $('upcoming-games');
+    if (recentClassified.length === 0) {
+      r.innerHTML = `<div style="color:var(--ink-dim); padding:14px;">No recent games yet — opening day is right around the corner.</div>`;
+    } else {
+      r.innerHTML = recentClassified.slice().reverse().map(c => renderGameCard(c, recordMap)).join('');
+    }
+    if (upcomingClassified.length === 0) {
+      u.innerHTML = `<div style="color:var(--ink-dim); padding:14px;">Schedule fully played — see you next season!</div>`;
+    } else {
+      u.innerHTML = upcomingClassified.map(c => renderGameCard(c, recordMap)).join('');
+    }
+    $('recent-count').textContent = `${recentClassified.length} GAMES`;
+    $('upcoming-count').textContent = `${upcomingClassified.length} GAMES`;
+  }
+
+  // ---------- Next game card ----------
+  let countdownTimer = null;
+
+  function ordinal(n) {
+    const s = ['th','st','nd','rd'], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+
+  // Look up a player's box-score record by ID across both teams. Boxscore keys
+  // players as `ID12345`, and either side may be batting / pitching depending
+  // on the inning half.
+  function findBoxPlayer(boxscore, playerId) {
+    if (!playerId || !boxscore?.teams) return null;
+    for (const sideKey of ['home', 'away']) {
+      const p = boxscore.teams[sideKey]?.players?.[`ID${playerId}`];
+      if (p) return p;
+    }
+    return null;
+  }
+  // Which boxscore side ('home'/'away') a player belongs to. Used to figure
+  // out whether the current pitcher is the Red Sox' or the opponent's, so we can
+  // show the right team mark next to the PITCHER / BATTER label.
+  function findBoxPlayerSide(boxscore, playerId) {
+    if (!playerId || !boxscore?.teams) return null;
+    for (const sideKey of ['home', 'away']) {
+      if (boxscore.teams[sideKey]?.players?.[`ID${playerId}`]) return sideKey;
+    }
+    return null;
+  }
+
+  // MLB cap-style team logo, served as SVG so it stays sharp at any DPR.
+  function teamLogoURL(teamId) {
+    return `https://www.mlbstatic.com/team-logos/${teamId}.svg`;
+  }
+
+  // Bucket a single pitch event into one of {ball, strike, foul, in-play}
+  // and produce a compact label for the pitch-sequence card. Pitch type
+  // descriptions get shortened to scoreboard-style abbreviations.
+  function pitchCallBucket(ev) {
+    const code = ev.details?.code || '';
+    const inPlay = !!ev.details?.isInPlay;
+    const isStrike = !!ev.details?.isStrike;
+    const isBall = !!ev.details?.isBall;
+    const desc = ev.details?.description || '';
+    if (inPlay) return { cls: 'in-play', label: 'IN PLAY' };
+    if (/Foul/i.test(desc)) return { cls: 'foul', label: 'FOUL' };
+    if (isBall) return { cls: 'ball', label: 'BALL' };
+    if (isStrike) {
+      if (/Swinging/i.test(desc)) return { cls: 'strike', label: 'SWINGING' };
+      if (/Called/i.test(desc)) return { cls: 'strike', label: 'CALLED' };
+      return { cls: 'strike', label: 'STRIKE' };
+    }
+    return { cls: '', label: (desc || 'PITCH').toUpperCase() };
+  }
+  const PITCH_TYPE_SHORT = {
+    'Four-Seam Fastball': 'FOUR-SEAM FB',
+    'Two-Seam Fastball': 'TWO-SEAM FB',
+    'Sinker': 'SINKER',
+    'Cutter': 'CUTTER',
+    'Slider': 'SLIDER',
+    'Sweeper': 'SWEEPER',
+    'Curveball': 'CURVEBALL',
+    'Knuckle Curve': 'KNUCKLE CV',
+    'Changeup': 'CHANGEUP',
+    'Splitter': 'SPLITTER',
+    'Slurve': 'SLURVE',
+    'Forkball': 'FORKBALL',
+    'Knuckleball': 'KNUCKLEBALL',
+    'Eephus': 'EEPHUS',
+  };
+  function pitchTypeShort(typeDesc) {
+    if (!typeDesc) return '';
+    return (PITCH_TYPE_SHORT[typeDesc] || typeDesc).toUpperCase();
+  }
+
+  // ESPN-style scoreboard: logo / score / abbr / record on each side, with
+  // the inning state, bases and Red Sox WP stacked in the middle.
+  function basesDiamondHTML(onFirst, onSecond, onThird) {
+    return `<div class="bases" aria-label="Bases">
+        <span class="base second ${onSecond ? 'on' : ''}"></span>
+        <span class="base third ${onThird ? 'on' : ''}"></span>
+        <span class="base first ${onFirst ? 'on' : ''}"></span>
+      </div>`;
+  }
+  function renderScoreboard(c, linescore, recordMap, wpDisplay, wpClass) {
+    const inning = linescore.currentInning ?? c.raw.linescore?.currentInning ?? '?';
+    const half = (linescore.inningState || linescore.inningHalf || '').toLowerCase();
+    const halfArrow = half.startsWith('top') ? '▲' : half.startsWith('bot') ? '▼' : '·';
+    const halfLabel = half.startsWith('mid') ? `Mid ${ordinal(inning)}`
+      : half.startsWith('end') ? `End ${ordinal(inning)}`
+      : `<span class="arr">${halfArrow}</span>${ordinal(inning)}`;
+    const outs = linescore.outs ?? 0;
+
+    const soxScore = c.isHome ? (linescore.teams?.home?.runs ?? c.soxSide.score ?? 0) : (linescore.teams?.away?.runs ?? c.soxSide.score ?? 0);
+    const oppScore = c.isHome ? (linescore.teams?.away?.runs ?? c.oppSide.score ?? 0) : (linescore.teams?.home?.runs ?? c.oppSide.score ?? 0);
+
+    const offense = linescore.offense || {};
+    const onFirst = !!offense.first, onSecond = !!offense.second, onThird = !!offense.third;
+
+    const soxTeam = c.soxSide.team, oppTeam = c.oppSide.team;
+    const soxRec = recordMap?.[soxTeam.id];
+    const oppRec = recordMap?.[oppTeam.id];
+    const soxAbbr = (soxTeam.abbreviation || 'CHC').toUpperCase();
+    const oppAbbr = (oppTeam.abbreviation || (oppTeam.teamName || 'OPP').slice(0, 3)).toUpperCase();
+
+    const awayTeam = c.isHome ? oppTeam : soxTeam;
+    const homeTeam = c.isHome ? soxTeam : oppTeam;
+    const awayScore = c.isHome ? oppScore : soxScore;
+    const homeScore = c.isHome ? soxScore : oppScore;
+    const awayAbbr = c.isHome ? oppAbbr : soxAbbr;
+    const homeAbbr = c.isHome ? soxAbbr : oppAbbr;
+    const awayRec = c.isHome ? oppRec : soxRec;
+    const homeRec = c.isHome ? soxRec : oppRec;
+    const awayLead = awayScore > homeScore;
+    const homeLead = homeScore > awayScore;
+
+    const teamCell = (team, score, abbr, rec, lead) => `
+      <div class="lsb-team ${lead ? 'lead' : ''}">
+        <div class="lsb-logo"><img src="${teamLogoURL(team.id)}" alt="${team.teamName || team.name || abbr}" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="lsb-score">${score}</div>
+        <div class="lsb-abbr">${abbr}</div>
+        ${rec ? `<div class="lsb-record">${rec.wins}-${rec.losses}</div>` : ''}
+      </div>`;
+
+    return `
+      <div class="live-scoreboard">
+        ${teamCell(awayTeam, awayScore, awayAbbr, awayRec, awayLead)}
+        <div class="lsb-mid">
+          <div class="lsb-state">${halfLabel}, ${outs} out${outs === 1 ? '' : 's'}</div>
+          ${basesDiamondHTML(onFirst, onSecond, onThird)}
+          ${wpDisplay && wpDisplay !== '—' ? `
+            <div class="lsb-wp ${wpClass}">
+              <span class="lbl">Red Sox WP</span>
+              <strong>${wpDisplay}</strong>
+            </div>` : ''}
+        </div>
+        ${teamCell(homeTeam, homeScore, homeAbbr, homeRec, homeLead)}
+      </div>`;
+  }
+
+  // BALLS / STRIKES / OUTS as filled-dot indicators.
+  function renderCountDots(balls, strikes, outs) {
+    const dots = (n, max) => Array.from({ length: max }, (_, i) =>
+      `<span class="dot ${i < n ? 'on' : ''}"></span>`
+    ).join('');
+    return `
+      <div class="live-counts">
+        <div class="count-block balls"><label>Balls</label><div class="dots">${dots(balls, 4)}</div></div>
+        <div class="count-block strikes"><label>Strikes</label><div class="dots">${dots(strikes, 3)}</div></div>
+        <div class="count-block outs"><label>Outs</label><div class="dots">${dots(outs, 3)}</div></div>
+      </div>`;
+  }
+
+  // Pitcher / Batter dual panel with team logos, headshots, and stat lines.
+  function renderMatchup(opts) {
+    const {
+      pitcherName, pitcherId, pitcherTeam, pitcherIsSox, handStr, pitcherLineHTML,
+      batterName, batterId, batterTeam, batterIsSox, batterPos, batterLineHTML,
+      pitchCountAB, onDeckName,
+    } = opts;
+    if (!pitcherName && !batterName) return '';
+
+    const sideHTML = (label, teamId, isSox, photoId, name, role, lineHTML) => `
+      <div class="lm-side ${isSox ? 'sox' : 'opp'}">
+        <div class="lm-label">
+          ${teamId ? `<img src="${teamLogoURL(teamId)}" alt="" onerror="this.style.display='none'">` : ''}
+          ${label}
+        </div>
+        ${headshotImg(photoId, { size: 90, cls: 'lm-photo' })}
+        <div class="lm-name">${name || 'TBD'}${role ? ` <span class="role">${role}</span>` : ''}</div>
+        ${lineHTML ? `<div class="lm-line">${lineHTML}</div>` : ''}
+      </div>`;
+
+    const extraBits = [];
+    if (pitchCountAB != null && pitchCountAB > 0) {
+      extraBits.push(`<span><span class="lme-label">Pitch ${pitchCountAB}</span></span>`);
+    }
+    if (onDeckName) {
+      extraBits.push(`<span><span class="lme-label">On Deck</span><strong>${onDeckName}</strong></span>`);
+    }
+    const extraHTML = extraBits.length ? `<div class="live-matchup-extra">${extraBits.join('')}</div>` : '';
+
+    return `
+      <div class="live-matchup">
+        ${sideHTML('Pitcher', pitcherTeam?.id, pitcherIsSox, pitcherId, pitcherName, handStr, pitcherLineHTML)}
+        <div class="lm-vs">vs</div>
+        ${sideHTML('Batter', batterTeam?.id, batterIsSox, batterId, batterName, batterPos, batterLineHTML)}
+      </div>
+      ${extraHTML}`;
+  }
+
+  // Bigger strike-zone plot with NUMBERED dots (1, 2, 3 …) so the pitch
+  // sequence cards below tie back to the locations in the zone.
+  function renderZoneV2(currentPlay) {
+    if (!currentPlay) return '';
+    const events = (currentPlay.playEvents || []).filter(e =>
+      e.isPitch && e.pitchData?.coordinates
+        && e.pitchData.coordinates.pX != null
+        && e.pitchData.coordinates.pZ != null
+    );
+    if (!events.length) return '';
+    const last = events[events.length - 1];
+    const top = last.pitchData.strikeZoneTop ?? 3.4;
+    const bot = last.pitchData.strikeZoneBottom ?? 1.6;
+
+    const W = 240, H = 280;
+    const vMin = bot - 1.3, vMax = top + 1.0;
+    const hMin = -1.7, hMax = 1.7;
+    const xAt = px => ((px - hMin) / (hMax - hMin)) * W;
+    const yAt = pz => H - ((pz - vMin) / (vMax - vMin)) * H;
+
+    const szLeft = xAt(-0.708);
+    const szRight = xAt(0.708);
+    const szTop = yAt(top);
+    const szBot = yAt(bot);
+    const w3 = (szRight - szLeft) / 3;
+    const h3 = (szBot - szTop) / 3;
+
+    // Subtle subzone fill for the 3×3 grid inside the strike zone — gives a
+    // visual reference like ESPN's zone heat map without committing to a
+    // full heatmap (which would need a much larger pitch sample).
+    const subzones = [];
+    for (let row = 0; row < 3; row++) {
+      for (let col = 0; col < 3; col++) {
+        const x = szLeft + col * w3;
+        const y = szTop + row * h3;
+        subzones.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w3.toFixed(1)}" height="${h3.toFixed(1)}" fill="rgba(238, 84, 96,0.12)" stroke="rgba(255,255,255,0.08)" stroke-width="0.5"/>`);
+      }
+    }
+
+    const dots = events.slice(-12).map((e, idx, arr) => {
+      const c = e.pitchData.coordinates;
+      const x = xAt(c.pX);
+      const y = yAt(c.pZ);
+      // Clamp far-outside pitches to the viewport edge with a marker so they
+      // don't render as floating dots far outside the SVG bounds.
+      const xClamped = Math.max(8, Math.min(W - 8, x));
+      const yClamped = Math.max(8, Math.min(H - 8, y));
+      const wasClamped = xClamped !== x || yClamped !== y;
+      const bucket = pitchCallBucket(e);
+      let fill;
+      if (bucket.cls === 'in-play') fill = 'var(--gold)';
+      else if (bucket.cls === 'foul') fill = 'var(--ink-dim)';
+      else if (bucket.cls === 'strike') fill = 'var(--sox-red)';
+      else if (bucket.cls === 'ball') fill = 'var(--win)';
+      else fill = 'var(--ink-faint)';
+      const num = idx + 1;
+      const tip = [
+        e.details?.type?.description,
+        e.pitchData?.startSpeed != null ? `${e.pitchData.startSpeed.toFixed(1)} mph` : '',
+        e.details?.description
+      ].filter(Boolean).join(' · ');
+      return `<g transform="translate(${xClamped.toFixed(1)},${yClamped.toFixed(1)})" opacity="${wasClamped ? 0.6 : 1}">
+        <circle r="11" fill="${fill}" stroke="white" stroke-width="2"/>
+        <text y="4" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#04101f">${num}</text>
+        <title>${tip}${wasClamped ? ' (off-zone)' : ''}</title>
+      </g>`;
+    }).join('');
+
+    return `
+      <div class="live-zone-v2">
+        <svg viewBox="0 0 ${W} ${H}" class="lzv-svg" preserveAspectRatio="xMidYMid meet" aria-label="Pitch locations for current at-bat">
+          ${subzones.join('')}
+          <rect x="${szLeft.toFixed(1)}" y="${szTop.toFixed(1)}" width="${(szRight - szLeft).toFixed(1)}" height="${(szBot - szTop).toFixed(1)}" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+          ${dots}
+        </svg>
+        <div class="lzv-legend">
+          <span><span class="dot ball"></span>Ball</span>
+          <span><span class="dot strike"></span>Strike</span>
+          <span><span class="dot foul"></span>Foul</span>
+          <span><span class="dot inplay"></span>In play</span>
+        </div>
+      </div>`;
+  }
+
+  // Horizontal pitch-sequence cards, newest first. Each card mirrors the
+  // numbered dot's color in the zone plot above it.
+  function renderPitchSequence(currentPlay) {
+    if (!currentPlay) return '';
+    const events = (currentPlay.playEvents || []).filter(e => e.isPitch);
+    if (!events.length) return '';
+    const cards = events.map((e, idx) => {
+      const num = idx + 1;
+      const bucket = pitchCallBucket(e);
+      const typeShort = pitchTypeShort(e.details?.type?.description);
+      const velo = e.pitchData?.startSpeed;
+      return `
+        <div class="pitch-card ${bucket.cls}">
+          <div class="pc-num">${num}</div>
+          <div class="pc-call">${bucket.label}</div>
+          ${typeShort ? `<div class="pc-type">${typeShort}</div>` : ''}
+          ${velo != null ? `<div class="pc-velo">${velo.toFixed(0)} MPH</div>` : ''}
+        </div>`;
+    });
+    // Newest pitch first, like ESPN.
+    return `<div class="pitch-sequence">${cards.reverse().join('')}</div>`;
+  }
+
+  // Pitcher's today line: 2.1 IP · 3H · 1R · 4K · 1BB · 42P
+  function pitcherTodayLine(stats) {
+    if (!stats) return '';
+    const ip = stats.inningsPitched ?? '0.0';
+    const h = stats.hits ?? 0;
+    const r = stats.runs ?? 0;
+    const er = stats.earnedRuns ?? 0;
+    const k = stats.strikeOuts ?? 0;
+    const bb = stats.baseOnBalls ?? 0;
+    const np = stats.numberOfPitches ?? stats.pitchesThrown ?? 0;
+    return `<span>${ip} IP</span><span class="sep">·</span>` +
+      `<span>${h}H</span><span class="sep">·</span>` +
+      `<span>${r}R${er !== r ? ` (${er}ER)` : ''}</span><span class="sep">·</span>` +
+      `<span class="${k >= 5 ? 'hot' : ''}">${k}K</span><span class="sep">·</span>` +
+      `<span>${bb}BB</span><span class="sep">·</span>` +
+      `<span>${np}P</span>`;
+  }
+
+  // Batter line: 2-3 today · .278/.834 OPS
+  function batterLine(today, season) {
+    const parts = [];
+    if (today && today.atBats != null) {
+      const h = today.hits ?? 0;
+      const ab = today.atBats ?? 0;
+      const hr = today.homeRuns ?? 0;
+      const rbi = today.rbi ?? 0;
+      const bb = today.baseOnBalls ?? 0;
+      let today_str = `${h}-${ab}`;
+      const extras = [];
+      if (hr) extras.push(`${hr} HR`);
+      if (rbi) extras.push(`${rbi} RBI`);
+      if (bb && !ab) extras.push(`${bb} BB`);
+      if (extras.length) today_str += ` (${extras.join(', ')})`;
+      parts.push(`<span class="${h >= 2 || hr ? 'hot' : ''}">${today_str} today</span>`);
+    }
+    if (season && (season.avg || season.ops)) {
+      parts.push(`<span>${season.avg ?? '.---'}<span class="sep">/</span>${season.ops ?? '.---'} OPS</span>`);
+    }
+    return parts.join('<span class="sep">·</span>');
+  }
+
+  // Last pitch from the in-progress at-bat: type · velo · result.
+  function lastPitchSummary(currentPlay) {
+    if (!currentPlay) return null;
+    const pitches = (currentPlay.playEvents || []).filter(e => e.isPitch);
+    const last = pitches[pitches.length - 1];
+    if (!last) return null;
+    const type = last.details?.type?.description || '';
+    const velo = last.pitchData?.startSpeed;
+    const call = last.details?.description || last.details?.call?.description || '';
+    return { type, velo, call, count: pitches.length };
+  }
+
+  // Compact win-probability sparkline for the live card. Same data shape as
+  // buildWPChart (highlights modal) but smaller and headline-driven.
+  function wpSparklineHTML(wp, isHome) {
+    if (!Array.isArray(wp) || wp.length < 2) return '';
+    const pts = wp.map(p => {
+      const homeWP = p.homeTeamWinProbability;
+      if (homeWP == null) return null;
+      return isHome ? homeWP : (100 - homeWP);
+    }).filter(v => v != null);
+    if (pts.length < 2) return '';
+    const W = 600, H = 56, P = 4;
+    const xAt = i => P + (i / (pts.length - 1)) * (W - 2 * P);
+    const yAt = v => P + (1 - v / 100) * (H - 2 * P);
+    const path = pts.map((v, i) => `${i === 0 ? 'M' : 'L'}${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join('');
+    const area = path + ` L${xAt(pts.length - 1).toFixed(1)},${H} L${xAt(0).toFixed(1)},${H} Z`;
+    const final = pts[pts.length - 1];
+    const peak = Math.round(Math.max(...pts));
+    const valley = Math.round(Math.min(...pts));
+    const swing = peak - valley;
+    return `
+      <div class="live-wp-spark">
+        <div class="spark-header">
+          <small>Win-probability ride</small>
+          <span class="spark-meta">peak ${peak}% · low ${valley}% · ${swing}pt swing</span>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="spark-svg">
+          <line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" stroke="rgba(255,255,255,0.1)" stroke-dasharray="2 4"/>
+          <path d="${area}" fill="rgba(238, 84, 96,0.18)"/>
+          <path d="${path}" fill="none" stroke="var(--sox-red-glow)" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="${xAt(pts.length - 1).toFixed(1)}" cy="${yAt(final).toFixed(1)}" r="3.5" fill="${final >= 50 ? 'var(--win)' : 'var(--loss)'}"/>
+        </svg>
+      </div>`;
+  }
+
+  // Walk plays in reverse to find the most recent batted ball with Statcast
+  // hit data. Useful even after the AB ends — the badge sticks until the
+  // next batted ball.
+  function lastBattedBallSummary(allPlays) {
+    for (let i = allPlays.length - 1; i >= 0; i--) {
+      const events = allPlays[i].playEvents || [];
+      for (let j = events.length - 1; j >= 0; j--) {
+        const ev = events[j];
+        if (ev.hitData && (ev.hitData.launchSpeed != null || ev.hitData.totalDistance != null)) {
+          return { hitData: ev.hitData, play: allPlays[i] };
+        }
+      }
+    }
+    return null;
+  }
+  function statcastHTML(allPlays) {
+    const hit = lastBattedBallSummary(allPlays);
+    if (!hit) return '';
+    const { hitData, play } = hit;
+    const speed = hitData.launchSpeed;
+    const angle = hitData.launchAngle;
+    const dist = hitData.totalDistance;
+    const trajRaw = hitData.trajectory || '';
+    const traj = trajRaw.replace(/_/g, ' ').replace(/\b\w/g, m => m.toUpperCase());
+    const event = play.result?.event || '';
+    const batter = play.matchup?.batter?.fullName || '';
+    const isHR = /home_run/i.test(play.result?.eventType || '') || /Home Run/i.test(event);
+    const hard = speed != null && speed >= 95;
+
+    const bits = [];
+    if (speed != null) bits.push(`<span class="velo ${hard ? 'hot' : ''}">${speed.toFixed(1)} mph</span>`);
+    if (angle != null) bits.push(`<span>${angle.toFixed(0)}°</span>`);
+    if (dist != null && dist > 0) bits.push(`<span class="dist ${isHR ? 'hot' : ''}">${dist} ft</span>`);
+    if (traj) bits.push(`<span class="ptype">${traj}</span>`);
+    if (!bits.length) return '';
+
+    const headTail = batter ? ` · ${batter}` : '';
+    const eventTail = (!isHR && event) ? ` · ${event}` : '';
+    const heading = isHR ? `Home run${headTail}` : `Last contact${headTail}${eventTail}`;
+    return `
+      <div class="live-statcast ${isHR ? 'hr' : ''}">
+        <small>${heading}</small>
+        ${bits.join('<span class="sep">·</span>')}
+      </div>`;
+  }
+
+  // Strike zone with every pitch from the current at-bat plotted. Coordinates
+  // are in feet from the catcher's view: pX horizontal (plate is ±0.708 ft),
+  // pZ vertical from ground. strikeZoneTop/Bottom are per-batter and ride
+  // along with whoever's hitting.
+  function pitchZoneHTML(currentPlay) {
+    if (!currentPlay) return '';
+    const events = (currentPlay.playEvents || []).filter(e =>
+      e.isPitch && e.pitchData?.coordinates
+        && e.pitchData.coordinates.pX != null
+        && e.pitchData.coordinates.pZ != null
+    );
+    if (!events.length) return '';
+    const last = events[events.length - 1];
+    const top = last.pitchData.strikeZoneTop ?? 3.4;
+    const bot = last.pitchData.strikeZoneBottom ?? 1.6;
+
+    const W = 120, H = 140;
+    const vMin = bot - 1.4, vMax = top + 1.0;
+    const hMin = -1.7, hMax = 1.7;
+    const xAt = px => ((px - hMin) / (hMax - hMin)) * W;
+    const yAt = pz => H - ((pz - vMin) / (vMax - vMin)) * H;
+
+    const szLeft = xAt(-0.708);
+    const szRight = xAt(0.708);
+    const szTop = yAt(top);
+    const szBot = yAt(bot);
+    const w3 = (szRight - szLeft) / 3;
+    const h3 = (szBot - szTop) / 3;
+
+    const dots = events.slice(-12).map((e, idx, arr) => {
+      const c = e.pitchData.coordinates;
+      const x = xAt(c.pX);
+      const y = yAt(c.pZ);
+      const code = e.details?.code || '';
+      const inPlay = !!e.details?.isInPlay;
+      const isStrike = !!e.details?.isStrike;
+      const isBall = !!e.details?.isBall;
+      const isFoul = /^F/.test(code) && !inPlay;
+      let fill;
+      if (inPlay) fill = 'var(--gold)';
+      else if (isFoul) fill = 'var(--ink-dim)';
+      else if (isStrike) fill = 'var(--loss)';
+      else if (isBall) fill = 'var(--sox-red-glow)';
+      else fill = 'var(--ink-faint)';
+      const isLast = idx === arr.length - 1;
+      const tip = [
+        e.details?.type?.description,
+        e.pitchData?.startSpeed != null ? `${e.pitchData.startSpeed.toFixed(1)} mph` : '',
+        e.details?.description
+      ].filter(Boolean).join(' · ');
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isLast ? 5 : 3.5}" fill="${fill}" stroke="${isLast ? '#fff' : 'none'}" stroke-width="${isLast ? 1.4 : 0}" opacity="${isLast ? 1 : 0.78}"><title>${tip}</title></circle>`;
+    }).join('');
+
+    return `
+      <div class="live-zone">
+        <small>This AB · ${events.length} pitch${events.length === 1 ? '' : 'es'}</small>
+        <svg viewBox="0 0 ${W} ${H}" class="zone-svg">
+          <rect x="${szLeft.toFixed(1)}" y="${szTop.toFixed(1)}" width="${(szRight - szLeft).toFixed(1)}" height="${(szBot - szTop).toFixed(1)}" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+          <line x1="${(szLeft + w3).toFixed(1)}" y1="${szTop.toFixed(1)}" x2="${(szLeft + w3).toFixed(1)}" y2="${szBot.toFixed(1)}" stroke="rgba(255,255,255,0.1)"/>
+          <line x1="${(szLeft + 2*w3).toFixed(1)}" y1="${szTop.toFixed(1)}" x2="${(szLeft + 2*w3).toFixed(1)}" y2="${szBot.toFixed(1)}" stroke="rgba(255,255,255,0.1)"/>
+          <line x1="${szLeft.toFixed(1)}" y1="${(szTop + h3).toFixed(1)}" x2="${szRight.toFixed(1)}" y2="${(szTop + h3).toFixed(1)}" stroke="rgba(255,255,255,0.1)"/>
+          <line x1="${szLeft.toFixed(1)}" y1="${(szTop + 2*h3).toFixed(1)}" x2="${szRight.toFixed(1)}" y2="${(szTop + 2*h3).toFixed(1)}" stroke="rgba(255,255,255,0.1)"/>
+          ${dots}
+        </svg>
+        <div class="zone-legend">
+          <span><span class="dot ball"></span>Ball</span>
+          <span><span class="dot strike"></span>Strike</span>
+          <span><span class="dot inplay"></span>In play</span>
+        </div>
+      </div>`;
+  }
+
+  // AL East live radar — every other game in the division today, sorted
+  // live → scheduled → final. Same card shape regardless of state.
+  function dedupeNLCGames(scheduleJson) {
+    const seen = new Set();
+    const games = [];
+    const today = localDateKey(new Date());
+    (scheduleJson.dates || []).forEach(day => {
+      (day.games || []).forEach(g => {
+        if (seen.has(g.gamePk)) return;
+        // Filter to "today" in the viewer's local timezone — gameDate is UTC,
+        // so a 7 PM CT game sits in tomorrow's UTC bucket on the API side.
+        if (localDateKey(g.gameDate) !== today) return;
+        seen.add(g.gamePk);
+        games.push(g);
+      });
+    });
+    return games;
+  }
+  function isCodeLive(code) { return ['I', 'M', 'P'].includes(code); }
+  function isCodeFinal(code) { return ['F', 'O'].includes(code); }
+  function sortNLCGames(games) {
+    const order = (g) => {
+      const c = g.status?.codedGameState || '';
+      if (isCodeLive(c)) return 0;
+      if (isCodeFinal(c)) return 2;
+      return 1;
+    };
+    return games.slice().sort((a, b) => {
+      const oa = order(a), ob = order(b);
+      if (oa !== ob) return oa - ob;
+      return new Date(a.gameDate) - new Date(b.gameDate);
+    });
+  }
+  function renderNLCGame(g) {
+    const home = g.teams.home, away = g.teams.away;
+    // Prefer the API's standard 3-letter abbreviation (CHC, STL, MIL…) so the
+    // radar reads like a scoreboard. Fall back to the project's longer labels
+    // only if the abbreviation isn't hydrated.
+    const homeAbbr = (home.team.abbreviation || TEAM_ABBR[home.team.id] || home.team.teamName || '').toUpperCase();
+    const awayAbbr = (away.team.abbreviation || TEAM_ABBR[away.team.id] || away.team.teamName || '').toUpperCase();
+    const ls = g.linescore || {};
+    const code = g.status?.codedGameState || '';
+    const isFinal = isCodeFinal(code) || /Final|Game Over|Completed/.test(g.status?.detailedState || '');
+    const isLive = isCodeLive(code) && !isFinal;
+    const inning = ls.currentInning;
+    const half = (ls.inningState || '').toLowerCase();
+    let stateStr;
+    if (isFinal) stateStr = 'Final';
+    else if (isLive) {
+      const arr = half.startsWith('top') ? '▲'
+        : half.startsWith('bot') ? '▼'
+        : half.startsWith('mid') ? 'Mid'
+        : half.startsWith('end') ? 'End' : '·';
+      stateStr = inning ? `${arr} ${ordinal(inning)}` : (g.status?.detailedState || 'Live');
+    } else {
+      stateStr = fmtTime(g.gameDate);
+    }
+    // Score reading: prefer team-level score, fall back to linescore.runs.
+    const lsRuns = (side) => ls.teams?.[side]?.runs;
+    const homeScore = home.score ?? lsRuns('home');
+    const awayScore = away.score ?? lsRuns('away');
+    const hasScore = homeScore != null || awayScore != null;
+    const homeLead = homeScore != null && awayScore != null && homeScore > awayScore;
+    const awayLead = homeScore != null && awayScore != null && awayScore > homeScore;
+    const cls = isLive ? 'live' : isFinal ? 'final' : 'sched';
+
+    // Scheduled games haven't put runs on the board yet — showing dashes
+    // looks like missing data. Swap in the probable-pitcher matchup so the
+    // card has something useful to read.
+    if (!isLive && !isFinal && !hasScore) {
+      const homeP = lastName(home.probablePitcher?.fullName) || 'TBD';
+      const awayP = lastName(away.probablePitcher?.fullName) || 'TBD';
+      return `
+        <div class="nlc-game ${cls}">
+          <div class="nlc-state">${stateStr}</div>
+          <div class="nlc-row sched-row"><span class="abbr">${awayAbbr}</span><span class="prob">${awayP}</span></div>
+          <div class="nlc-row sched-row"><span class="abbr">${homeAbbr}</span><span class="prob">${homeP}</span></div>
+        </div>`;
+    }
+
+    const dispScore = (s) => (s == null ? '–' : s);
+    return `
+      <div class="nlc-game ${cls}">
+        <div class="nlc-state">${stateStr}</div>
+        <div class="nlc-row ${awayLead ? 'lead' : ''}"><span class="abbr">${awayAbbr}</span><span class="num">${dispScore(awayScore)}</span></div>
+        <div class="nlc-row ${homeLead ? 'lead' : ''}"><span class="abbr">${homeAbbr}</span><span class="num">${dispScore(homeScore)}</span></div>
+      </div>`;
+  }
+  function renderNLCRadar(games) {
+    const sec = $('nlc-radar-section');
+    const others = (games || []).filter(g =>
+      g.teams.home.team.id !== TEAM_ID && g.teams.away.team.id !== TEAM_ID
+    );
+    if (!others.length) { sec.style.display = 'none'; return; }
+    sec.style.display = 'block';
+    const sorted = sortNLCGames(others);
+    $('nlc-radar').innerHTML = sorted.map(renderNLCGame).join('');
+    $('nlc-count').textContent = `${sorted.length} GAME${sorted.length === 1 ? '' : 'S'}`;
+  }
+
+  function renderLineScoreStrip(linescore, awayLabel, homeLabel) {
+    const innings = linescore.innings || [];
+    const totals = linescore.teams || {};
+    const cur = linescore.currentInning;
+    const inningCount = Math.max(9, innings.length);
+    const headerCells = Array.from({ length: inningCount }, (_, i) => {
+      const n = i + 1;
+      return `<th class="${n === cur ? 'cur' : ''}">${n}</th>`;
+    }).join('');
+    const sideRow = (sideKey, label) => {
+      const cells = Array.from({ length: inningCount }, (_, i) => {
+        const inn = innings[i];
+        const n = i + 1;
+        if (!inn) return `<td class="empty">·</td>`;
+        const runs = inn[sideKey]?.runs;
+        if (runs == null) return `<td class="empty">·</td>`;
+        return `<td class="${n === cur ? 'cur' : ''}">${runs}</td>`;
+      }).join('');
+      const t = totals[sideKey] || {};
+      return `<tr>
+        <td class="team">${label}</td>
+        ${cells}
+        <td class="tot r">${t.runs ?? 0}</td>
+        <td class="tot">${t.hits ?? 0}</td>
+        <td class="tot">${t.errors ?? 0}</td>
+      </tr>`;
+    };
+    return `
+      <div class="live-linescore">
+        <table>
+          <thead><tr><th></th>${headerCells}<th>R</th><th>H</th><th>E</th></tr></thead>
+          <tbody>
+            ${sideRow('away', awayLabel)}
+            ${sideRow('home', homeLabel)}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  function renderLiveClipsStrip(clips) {
+    if (!clips || !clips.length) return '';
+    const items = clips.slice(0, 12).map((c, i) => `
+      <button class="live-clip" data-clip-idx="${i}">
+        <div class="live-clip-thumb"${c.thumb ? ` style="background-image:url('${c.thumb}')"` : ''}></div>
+        <div class="live-clip-title">${c.title}</div>
+      </button>`).join('');
+    return `
+      <div class="live-clips">
+        <div class="live-clips-header">
+          <span class="badge">In-game clips</span>
+          <span class="count">${clips.length} clip${clips.length === 1 ? '' : 's'} · newest first</span>
+        </div>
+        <div class="live-clips-strip">${items}</div>
+      </div>`;
+  }
+
+  function renderLiveGameCard(c, feed, wp, clips = [], recordMap = null) {
+    const linescore = feed?.liveData?.linescore || {};
+    const offense = linescore.offense || {};
+    const defense = linescore.defense || {};
+    const inning = linescore.currentInning || c.raw.linescore?.currentInning || '?';
+    const half = (linescore.inningState || linescore.inningHalf || '').toLowerCase();
+    const halfArrow = half.startsWith('top') ? '▲' : half.startsWith('bot') ? '▼' : '·';
+    const halfLabel = half.startsWith('mid') ? `Mid ${ordinal(inning)}` : half.startsWith('end') ? `End ${ordinal(inning)}` : `${halfArrow} ${ordinal(inning)}`;
+    const balls = linescore.balls ?? 0;
+    const strikes = linescore.strikes ?? 0;
+    const outs = linescore.outs ?? 0;
+
+    // Red Sox WP: winProbability returns a list, last entry has the current %.
+    let soxWPnum = null;
+    if (Array.isArray(wp) && wp.length) {
+      const last = wp[wp.length - 1];
+      const homeWP = last.homeTeamWinProbability ?? last.homeTeamWinProbabilityAdded;
+      if (homeWP != null) soxWPnum = c.isHome ? homeWP : (100 - homeWP);
+    }
+    const wpDisplay = soxWPnum == null ? '—' : `${Math.round(soxWPnum)}%`;
+    const wpClass = soxWPnum == null ? '' : (soxWPnum >= 70 ? 'hot' : soxWPnum >= 50 ? 'warm' : 'cold');
+
+    // Last described play.
+    const currentPlay = feed?.liveData?.plays?.currentPlay;
+    const allPlays = feed?.liveData?.plays?.allPlays || [];
+    let lastPlay = '';
+    for (let i = allPlays.length - 1; i >= 0; i--) {
+      if (allPlays[i].result?.description) { lastPlay = allPlays[i].result.description; break; }
+    }
+
+    // At-bat / pitcher data. Offense.batter / defense.pitcher are usually present mid-AB.
+    const boxscore = feed?.liveData?.boxscore || {};
+    const pitcherBox = findBoxPlayer(boxscore, defense.pitcher?.id);
+    const batterBox = findBoxPlayer(boxscore, offense.batter?.id);
+    const pitcherStat = pitcherBox?.stats?.pitching;
+    const batterToday = batterBox?.stats?.batting;
+    const batterSeason = batterBox?.seasonStats?.batting;
+    const pitcherLineHTML = pitcherTodayLine(pitcherStat);
+    const batterLineHTML = batterLine(batterToday, batterSeason);
+
+    // Determine whether the active pitcher / batter is on the Red Sox side, so
+    // we can show the right cap mark by their label.
+    const pitcherSide = findBoxPlayerSide(boxscore, defense.pitcher?.id);
+    const batterSide = findBoxPlayerSide(boxscore, offense.batter?.id);
+    const soxBoxSide = c.isHome ? 'home' : 'away';
+    const pitcherIsSox = pitcherSide === soxBoxSide;
+    const batterIsSox = batterSide === soxBoxSide;
+    const pitcherTeam = pitcherIsSox ? c.soxSide.team : c.oppSide.team;
+    const batterTeam = batterIsSox ? c.soxSide.team : c.oppSide.team;
+
+    const pitchHand = pitcherBox?.person?.pitchHand?.code || feed?.gameData?.players?.[`ID${defense.pitcher?.id}`]?.pitchHand?.code;
+    const handStr = pitchHand === 'R' ? 'RHP' : pitchHand === 'L' ? 'LHP' : '';
+    const batterPos = batterBox?.position?.abbreviation || '';
+    const pitchCountAB = (currentPlay?.playEvents || []).filter(e => e.isPitch).length;
+    const onDeckName = offense.onDeck?.fullName;
+
+    // Weather + attendance. Wind direction matters at Fenway — color it: out
+    // (toward bleachers) helps hitters, in (toward plate) helps pitchers.
+    const weather = feed?.gameData?.weather || {};
+    const gameInfo = feed?.gameData?.gameInfo || {};
+    const wind = weather.wind || '';
+    const windClass = /\bOut\b/i.test(wind) ? 'wind-out'
+      : /\bIn\b/i.test(wind) ? 'wind-in'
+      : '';
+    const windIcon = /\bOut\b/i.test(wind) ? '↗'
+      : /\bIn\b/i.test(wind) ? '↙'
+      : /Calm|None/i.test(wind) ? '·'
+      : '→';
+    const tempStr = weather.temp ? `${weather.temp}°` : '';
+    const weatherStr = [tempStr, weather.condition].filter(Boolean).join(' · ');
+    const attendance = gameInfo.attendance;
+    const metaBits = [];
+    if (weatherStr) metaBits.push(`<span class="item"><small>Weather</small>${weatherStr}</span>`);
+    if (wind) metaBits.push(`<span class="item ${windClass}"><small>Wind</small><span class="icon">${windIcon}</span> ${wind}</span>`);
+    if (attendance) metaBits.push(`<span class="item"><small>Attendance</small>${attendance.toLocaleString()}</span>`);
+    const metaHTML = metaBits.length ? `<div class="live-meta">${metaBits.join('')}</div>` : '';
+
+    // Linescore strip labels (BOS / opp 4-letter abbr).
+    const soxLabel = 'BOS';
+    const oppName = c.oppSide.team.teamName || c.oppSide.team.name;
+    const oppLabel = (c.oppSide.team.abbreviation || oppName).toUpperCase().slice(0, 4);
+    const awayLabel = c.isHome ? oppLabel : soxLabel;
+    const homeLabel = c.isHome ? soxLabel : oppLabel;
+
+    const scoreboardHTML = renderScoreboard(c, linescore, recordMap, wpDisplay, wpClass);
+    const countsHTML = renderCountDots(balls, strikes, outs);
+    const matchupHTML = renderMatchup({
+      pitcherName: defense.pitcher?.fullName,
+      pitcherId: defense.pitcher?.id,
+      pitcherTeam, pitcherIsSox, handStr, pitcherLineHTML,
+      batterName: offense.batter?.fullName,
+      batterId: offense.batter?.id,
+      batterTeam, batterIsSox, batterPos, batterLineHTML,
+      pitchCountAB, onDeckName,
+    });
+    const zoneV2HTML = renderZoneV2(currentPlay);
+    const pitchSeqHTML = renderPitchSequence(currentPlay);
+    const wpSparkHTML = wpSparklineHTML(wp, c.isHome);
+    const sc_HTML = statcastHTML(allPlays);
+
+    return `
+      <div class="next-game-card live-now">
+        <div class="next-game-label" style="color: var(--sox-red);">● LIVE · ${halfLabel}</div>
+        ${scoreboardHTML}
+        ${countsHTML}
+        ${lastPlay ? `<div class="live-last">${lastPlay}</div>` : ''}
+        ${matchupHTML}
+        ${zoneV2HTML}
+        ${pitchSeqHTML}
+        ${sc_HTML}
+        ${renderLineScoreStrip(linescore, awayLabel, homeLabel)}
+        ${wpSparkHTML}
+        ${metaHTML}
+      </div>`;
+  }
+
+  function renderNextGame(nextClassified, recordMap, feed = null, wp = null, clips = []) {
+    const sec = $('next-game-section');
+    if (!nextClassified) { sec.style.display = 'none'; return; }
+    sec.style.display = 'block';
+    const c = nextClassified;
+
+    // Section header swaps to a live label while the game is underway —
+    // "Next Up" only makes sense before first pitch.
+    const title = $('next-game-title');
+    if (title) title.textContent = c.isLive ? 'Game In Progress' : 'Next Up';
+
+    if (c.isLive) {
+      $('next-game-content').innerHTML = renderLiveGameCard(c, feed, wp, clips, recordMap);
+      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+      return;
+    }
+
+    const oppName = c.oppSide.team.name;
+    const oppRec = recordMap && recordMap[c.oppSide.team.id];
+    const recordTag = oppRec
+      ? ` <span class="opp-record opp-record-lg">${oppRec.wins}-${oppRec.losses}</span>`
+      : '';
+    const matchup = c.isHome
+      ? `Red Sox <span class="vs">vs</span> ${oppName}${recordTag}`
+      : `Red Sox <span class="vs">@</span> ${oppName}${recordTag}`;
+    const when = `${fmtDate(c.date)} · ${fmtTime(c.date)}`;
+
+    const html = `
+      <div class="next-game-card">
+        <div class="next-game-info">
+          <div class="next-game-label">Next Game</div>
+          <div class="next-game-matchup">${matchup}</div>
+          <div class="next-game-when">${when}${c.raw.venue ? ' · ' + c.raw.venue.name : ''}</div>
+        </div>
+        <div class="next-game-countdown" id="countdown">
+          <small>First pitch in</small>
+          <span id="countdown-value">—</span>
+        </div>
+      </div>`;
+    $('next-game-content').innerHTML = html;
+
+    if (countdownTimer) clearInterval(countdownTimer);
+    const target = new Date(c.date).getTime();
+    const tick = () => {
+      const diff = target - Date.now();
+      if (diff <= 0) { $('countdown-value').textContent = 'Underway'; clearInterval(countdownTimer); return; }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      const cd = $('countdown-value');
+      if (cd) cd.textContent = d > 0 ? `${d}d ${h}h ${m}m` : `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    };
+    tick();
+    countdownTimer = setInterval(tick, 1000);
+  }
+
+  // ---------- Confetti & W flag ----------
+  const canvas = $('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  function sizeCanvas() { canvas.width = innerWidth; canvas.height = innerHeight; }
+  sizeCanvas(); addEventListener('resize', sizeCanvas);
+
+  function confetti(burstSize = 140) {
+    const colors = ['#0C2340', '#BD3039', '#FAF6E9', '#C9A961', '#EE5460', '#4ade80'];
+    const particles = [];
+    for (let i = 0; i < burstSize; i++) {
+      particles.push({
+        x: innerWidth / 2 + (Math.random() - 0.5) * 200,
+        y: innerHeight / 2,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -Math.random() * 16 - 6,
+        g: 0.45 + Math.random() * 0.2,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.3,
+        size: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 0
+      });
+    }
+    let frame = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = 0;
+      for (const p of particles) {
+        p.vy += p.g;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        p.life++;
+        if (p.y < canvas.height + 50 && p.life < 220) {
+          alive++;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+          ctx.restore();
+        }
+      }
+      frame++;
+      if (alive > 0 && frame < 280) requestAnimationFrame(draw);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  function flyTheW(loud = false) {
+    const flag = $('w-flag');
+    flag.classList.remove('flying');
+    void flag.offsetWidth;
+    flag.classList.add('flying');
+    if (loud) {
+      confetti(180);
+      toast('🎉 RED SOX WIN!');
+    }
+  }
+
+  // ---------- Toast ----------
+  let toastTimer = null;
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  // ---------- Last 10 / streak detection from games ----------
+  function detectFreshWin(recentClassified) {
+    if (!recentClassified.length) return false;
+    const lastFinal = [...recentClassified].reverse().find(g => g.isFinal && g.result);
+    if (!lastFinal) return false;
+    const key = `sox-last-final-${lastFinal.raw.gamePk}`;
+    const seen = localStorage.getItem('sox-last-final-seen');
+    const isNew = seen !== key;
+    localStorage.setItem('sox-last-final-seen', key);
+    return isNew && lastFinal.result === 'W';
+  }
+
+  // ---------- Last updated ----------
+  function setLastUpdated() {
+    const now = new Date();
+    $('last-updated').textContent = `Updated ${now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' })}`;
+  }
+
+  // ---------- Errors ----------
+  function showError(err) {
+    console.error(err);
+    heroNumber.textContent = '—';
+    heroContext.innerHTML = `Couldn't reach the MLB Stats API just now. <button class="refresh-btn" onclick="loadAll()" style="vertical-align:middle;display:inline-flex;width:28px;height:28px;">↻</button>`;
+    toast('⚠️ Connection hiccup — try refreshing');
+  }
+
+  // ---------- Main loader ----------
+  let firstLoad = true;
+  let liveMode = false;
+  async function loadAll() {
+    const btn = $('refresh-btn');
+    btn.classList.add('spinning');
+    try {
+      // 21 days back, 14 days forward — gives a fat recent + upcoming window.
+      const start = new Date(); start.setDate(start.getDate() - 21);
+      const end = new Date(); end.setDate(end.getDate() + 14);
+
+      const [standingsBaseline, schedule, nlcToday] = await Promise.all([
+        fetchStandings(),
+        fetchSchedule(isoDate(start), isoDate(end)),
+        fetchNLCentralToday().catch(() => null)
+      ]);
+
+      // Overlay today's actual final results onto yesterday's stable
+      // baseline. This makes the magic number bulletproof against MLB's
+      // standings-refresh lag — if the Red Sox (or any chaser) finished a game
+      // today, that result is already counted.
+      const todayNLCGames = nlcToday ? dedupeNLCGames(nlcToday) : [];
+      const todayDeltas = computeTodayDeltas(todayNLCGames);
+      const standings = applyTodayDeltas(standingsBaseline, todayDeltas, false);
+
+      // Standings: AL East (for magic-number math) + flat record map (for opponent badges)
+      const nlCentral = standings.records.find(r => r.division.id === AL_EAST_DIV_ID);
+      if (!nlCentral) throw new Error('AL East not found');
+      const recordMap = buildTeamRecordMap(standings);
+
+      const state = computeMagic(nlCentral.teamRecords);
+
+      // Live projection: also fold in current in-progress game results so we
+      // can show "if today's live games hold, magic drops to X". Compared to
+      // `state`, this only differs when there's a live game with a leader.
+      const liveStandings = applyTodayDeltas(standingsBaseline, todayDeltas, true);
+      const liveNL = liveStandings.records.find(r => r.division.id === AL_EAST_DIV_ID);
+      const liveState = liveNL ? computeMagic(liveNL.teamRecords) : null;
+      state.liveProjectedMagic = liveState?.magicToClinch ?? null;
+      state.liveProjectedDelta = liveState ? state.magicToClinch - liveState.magicToClinch : 0;
+
+      // Games
+      const allGames = [];
+      (schedule.dates || []).forEach(day => {
+        (day.games || []).forEach(g => allGames.push(classifyGame(g)));
+      });
+      allGames.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+      const now = Date.now();
+      const recent = allGames.filter(g => g.isFinal).slice(-10);
+      const live = allGames.filter(g => g.isLive);
+      const upcoming = allGames.filter(g => !g.isFinal && !g.isLive && new Date(g.date).getTime() >= now - 60000).slice(0, 8);
+
+      // If a game is live, parallel-fetch the play-by-play feed, win prob,
+      // and the in-game clip stream so the live card has fresh video.
+      let liveFeed = null, liveWP = null, liveClips = [];
+      if (live[0]) {
+        const gpk = live[0].raw.gamePk;
+        [liveFeed, liveWP, liveClips] = await Promise.all([
+          fetchLiveFeed(gpk).catch(() => null),
+          fetchWinProbability(gpk).catch(() => null),
+          fetchLiveClips(gpk).catch(() => [])
+        ]);
+        currentLiveClips = liveClips || [];
+        currentLiveGame = live[0];
+      } else {
+        currentLiveClips = [];
+        currentLiveGame = null;
+      }
+
+      // AL East live radar — reuse the today-NLC games we already pulled
+      // and deduped above for the standings overlay.
+      const nlcGames = todayNLCGames;
+      const anyChaserLive = nlcGames.some(g =>
+        g.teams.home.team.id !== TEAM_ID
+        && g.teams.away.team.id !== TEAM_ID
+        && isCodeLive(g.status?.codedGameState || '')
+      );
+      liveMode = live.length > 0 || anyChaserLive;
+
+      // Pump it all out
+      renderHero(state);
+      renderMeta(state.sox, recent);
+      renderStandings(state.sorted);
+      renderNLCRadar(nlcGames);
+      renderGames(recent, upcoming, recordMap);
+      const next = live[0] || upcoming[0] || null;
+      renderNextGame(next, recordMap, liveFeed, liveWP, liveClips);
+
+      setLastUpdated();
+
+      if (!firstLoad && detectFreshWin(allGames.filter(g => g.isFinal))) {
+        flyTheW(true);
+      }
+      firstLoad = false;
+    } catch (e) {
+      showError(e);
+    } finally {
+      setTimeout(() => btn.classList.remove('spinning'), 400);
+    }
+  }
+
+  // ---------- Highlights modal ----------
+  const hlOverlay = $('hl-overlay');
+  function openHighlights(gamePk, btn) {
+    // Build a friendly subtitle from the card the button lives in.
+    const card = btn.closest('.game-card');
+    const date = card?.querySelector('.game-date')?.textContent || '';
+    const opp = card?.querySelector('.game-opp')?.textContent.trim() || '';
+    const score = card?.querySelector('.game-score')?.textContent || '';
+    const isHome = btn.dataset.ishome === '1';
+    $('hl-title').textContent = opp || 'Highlights';
+    $('hl-sub').textContent = [date, score].filter(Boolean).join(' · ');
+    $('hl-body').innerHTML = `<div class="hl-loading">Loading clips…</div>`;
+    hlOverlay.classList.add('show');
+
+    btn.disabled = true;
+    Promise.all([
+      fetchHighlights(gamePk),
+      fetchWinProbability(gamePk).catch(() => null)
+    ]).then(([clips, wp]) => {
+      btn.disabled = false;
+      const wpChart = wp ? buildWPChart(wp, isHome) : '';
+      if (!clips.length) {
+        $('hl-body').innerHTML = wpChart + `<div class="hl-empty">No highlights posted for this game yet.</div>`;
+        return;
+      }
+      renderHighlightsBody(clips, wpChart);
+    }).catch(err => {
+      btn.disabled = false;
+      console.error(err);
+      $('hl-body').innerHTML = `<div class="hl-empty">Couldn't load highlights — try again later.</div>`;
+    });
+  }
+  function buildWPChart(wp, isHome) {
+    if (!Array.isArray(wp) || wp.length < 2) return '';
+    const points = wp.map(p => {
+      const homeWP = p.homeTeamWinProbability;
+      if (homeWP == null) return null;
+      return isHome ? homeWP : (100 - homeWP);
+    }).filter(v => v != null);
+    if (points.length < 2) return '';
+
+    const W = 600, H = 80, P = 4;
+    const xAt = i => P + (i / (points.length - 1)) * (W - 2 * P);
+    const yAt = v => P + (1 - v / 100) * (H - 2 * P);
+    const path = points.map((v, i) => `${i === 0 ? 'M' : 'L'}${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join('');
+    const area = path + ` L${xAt(points.length - 1).toFixed(1)},${H} L${xAt(0).toFixed(1)},${H} Z`;
+    const finalWP = Math.round(points[points.length - 1]);
+    const peak = Math.round(Math.max(...points));
+    const valley = Math.round(Math.min(...points));
+    const swing = peak - valley;
+
+    return `
+      <div class="wp-chart">
+        <div class="wp-chart-header">
+          <span>Red Sox win probability</span>
+          <span class="swing">peak ${peak}% · low ${valley}% · swing ${swing}pt</span>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="wp-svg">
+          <line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" stroke="rgba(255,255,255,0.12)" stroke-dasharray="2 4"/>
+          <path d="${area}" fill="rgba(238, 84, 96,0.18)"/>
+          <path d="${path}" fill="none" stroke="var(--sox-red-glow)" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="${xAt(points.length - 1).toFixed(1)}" cy="${yAt(points[points.length - 1]).toFixed(1)}" r="3.5" fill="${finalWP >= 50 ? 'var(--win)' : 'var(--loss)'}"/>
+        </svg>
+      </div>`;
+  }
+  function renderHighlightsBody(clips, wpChart = '', startIdx = 0) {
+    const player = `
+      <div class="hl-player" id="hl-player">
+        <span>Pick a clip below to play</span>
+      </div>
+      <h4 class="hl-now-title" id="hl-now-title"></h4>
+      <p class="hl-now-blurb" id="hl-now-blurb"></p>`;
+    const list = `<div class="hl-list">${clips.map((c, i) => `
+      <button class="hl-item" data-idx="${i}">
+        <div class="hl-thumb" style="background-image:url('${c.thumb}')"></div>
+        <div class="hl-item-title">${c.title}</div>
+      </button>`).join('')}</div>`;
+    $('hl-body').innerHTML = wpChart + player + list;
+    const idx = Math.max(0, Math.min(startIdx, clips.length - 1));
+    playClip(clips, idx);
+    $('hl-body').addEventListener('click', e => {
+      const item = e.target.closest('.hl-item');
+      if (!item) return;
+      playClip(clips, parseInt(item.dataset.idx, 10));
+    });
+  }
+
+  // Open the existing highlights modal seeded with the live clip stream
+  // and auto-play the clip the user clicked on the strip.
+  function openLiveClipModal(startIdx) {
+    if (!currentLiveClips.length || !currentLiveGame) return;
+    const c = currentLiveGame;
+    const oppName = c.oppSide.team.name;
+    const matchup = `${c.isHome ? 'vs' : '@'} ${oppName}`;
+    $('hl-title').textContent = matchup;
+    $('hl-sub').textContent = `Live · in-game clips`;
+    $('hl-body').innerHTML = '';
+    hlOverlay.classList.add('show');
+    renderHighlightsBody(currentLiveClips, '', startIdx);
+  }
+  function playClip(clips, idx) {
+    const c = clips[idx];
+    if (!c) return;
+    $('hl-player').innerHTML = `<video controls autoplay playsinline preload="metadata" src="${c.mp4}"></video>`;
+    $('hl-now-title').textContent = c.title;
+    $('hl-now-blurb').textContent = c.blurb || '';
+    document.querySelectorAll('.hl-item').forEach((el, i) => {
+      el.classList.toggle('active', i === idx);
+    });
+  }
+  function closeHighlights() {
+    hlOverlay.classList.remove('show');
+    // Stop any playing video so audio doesn't keep going.
+    const v = hlOverlay.querySelector('video');
+    if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+  }
+
+  // ---------- Wire up ----------
+  $('refresh-btn').addEventListener('click', () => loadAll());
+  $('w-flag').addEventListener('click', () => flyTheW(true));
+
+  // Delegate highlight-button + in-game clip clicks since the live card and
+  // game cards are re-rendered every refresh.
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.highlights-btn');
+    if (btn) { openHighlights(btn.dataset.gamepk, btn); return; }
+    const clip = e.target.closest('.live-clip');
+    if (clip) openLiveClipModal(parseInt(clip.dataset.clipIdx, 10) || 0);
+  });
+  $('hl-close').addEventListener('click', closeHighlights);
+  hlOverlay.addEventListener('click', e => { if (e.target === hlOverlay) closeHighlights(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && hlOverlay.classList.contains('show')) closeHighlights(); });
+
+  // Easter egg: 7th-inning stretch hint between 7 and 8 p.m. CT-ish
+  setTimeout(() => {
+    const h = new Date().getHours();
+    if (h === 19) toast('🎵 Take me out to the ball game…');
+  }, 1500);
+
+  // Adaptive polling: faster cadence while a game is live, paused while the tab
+  // is hidden so we don't burn API calls on a backgrounded tab.
+  let pollTimer = null;
+  function scheduleNextPoll() {
+    if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+    if (document.hidden) return;
+    pollTimer = setTimeout(async () => {
+      await loadAll();
+      scheduleNextPoll();
+    }, liveMode ? REFRESH_LIVE_MS : REFRESH_MS);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+    } else {
+      // Catch up immediately when the tab comes back to the foreground.
+      loadAll().then(scheduleNextPoll);
+    }
+  });
+  loadAll().then(scheduleNextPoll);
+</script>
+</body>
+</html>
